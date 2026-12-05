@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {marketingPage,sitemapPaths} from '../marketing/site.mjs';
 const page=path=>marketingPage('/remodeling-preview'+path,{indexable:true,origin:'https://prescottsbestconstruction.com',cleanPaths:true});
 test('priority service pages lead with estimate and customer decision support',()=>{
- for(const path of ['/bathroom-remodeling','/kitchen-remodeling']){
+ for(const path of ['/bathroom-remodeling','/kitchen-remodeling','/shower-conversions']){
   const html=page(path);
   assert.ok(html.indexOf('class="service-pagehead-copy"')<html.indexOf('class="site-section service-conversion"'));
   const top=html.slice(html.indexOf('class="service-pagehead-copy"'),html.indexOf('class="site-section service-conversion"'));

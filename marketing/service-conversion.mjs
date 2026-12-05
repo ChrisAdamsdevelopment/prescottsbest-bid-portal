@@ -1,5 +1,13 @@
 // Service-specific conversion pilot: source-informed structure, owner facts, no invented claims.
 const content={
+ '/shower-conversions':{
+  heading:'Ready to leave the bathtub behind?',
+  questions:['Do you avoid the bathtub because stepping over the side is uncomfortable?','Would a shower with room to sit or move more freely work better?','Are you ready for a tiled shower that fits the rest of your bathroom?'],
+  solution:'Start with the shower that fits your home.',
+  options:[['A more comfortable entry','Compare a low threshold with a flush entry. Floor height, drainage and framing determine which option fits.','/accessible-aging-in-place-remodeling'],['A shower built around your routine','Discuss seating, controls, niches, tile and fixtures alongside the rest of your bathroom.','/bathroom-remodeling'],['A budget you can plan around','Compare the scope of a straightforward conversion with the additional work a custom layout may require.','/estimate']],
+  proof:'At Crystal Creek, we reworked the floor framing from a tight crawlspace to create a flush shower entry for homeowners who wanted to stay in their home. That kind of detail matters when planning a comfortable shower.',
+  proofUrl:'/projects/crystal-creek-accessible-remodel',proofLabel:'See the Crystal Creek shower project'
+ },
  '/bathroom-remodeling':{
   heading:'What would you like to change about your bathroom?',
   questions:['Is stepping into the tub or shower becoming difficult?','Do you need more storage or a better layout?','Are worn tile, fixtures or surfaces ready for an update?'],
