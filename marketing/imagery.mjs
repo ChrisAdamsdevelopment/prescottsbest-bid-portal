@@ -2,13 +2,13 @@
 // Provenance: D:/PrescottsBestConstruction/ASSETS/APPROVED_WEBSITE_IMAGES/CONCEPT_IMAGE_PROVENANCE_2026-11-02.json
 const base='/site-assets/concepts/';
 const scenes={
- '/bathroom-remodeling':{slug:'bathroom-remodel',alt:'Bathroom design with pale vanity, framed mirror and glass walk-in shower'},
- '/kitchen-remodeling':{slug:'kitchen-remodel',alt:'White kitchen design with stone island and landscape views'},
- '/shower-conversions':{slug:'shower-conversion',alt:'Walk-in shower design with glass enclosure, warm stone-look tile and handheld fixture'},
- '/room-conversions':{slug:'room-conversion',alt:'Garage conversion design with office and hobby workspace'},
- '/finish-carpentry':{slug:'finish-carpentry',alt:'White-painted door casing and baseboard beside warm wood flooring'},
- '/custom-cabinetry':{slug:'custom-cabinetry',alt:'Living room design with wood built-in shelves, cabinetry and trim beside a fireplace'},
- '/deck-building-outdoor-carpentry':{slug:'deck-outdoor',alt:'Wood deck design with stairs and exterior trim beside a home among pine trees'}
+ '/bathroom-remodeling':{slug:'bathroom-remodel',alt:'Bathroom design concept with pale vanity, framed mirror and glass walk-in shower'},
+ '/kitchen-remodeling':{slug:'kitchen-remodel',alt:'White kitchen design concept with stone island and landscape views'},
+ '/shower-conversions':{slug:'shower-conversion',alt:'Walk-in shower design concept with glass enclosure, warm stone-look tile and handheld fixture'},
+ '/room-conversions':{slug:'room-conversion',alt:'Garage conversion design concept with office and hobby workspace'},
+ '/finish-carpentry':{slug:'finish-carpentry',alt:'Finish carpentry design detail with white-painted door casing and baseboard beside warm wood flooring'},
+ '/custom-cabinetry':{slug:'custom-cabinetry',alt:'Living room design concept with wood built-in shelves, cabinetry and trim beside a fireplace'},
+ '/deck-building-outdoor-carpentry':{slug:'deck-outdoor',alt:'Wood deck design concept with stairs and exterior trim beside a home among pine trees'}
 };
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
 export function conceptCardImage(path){

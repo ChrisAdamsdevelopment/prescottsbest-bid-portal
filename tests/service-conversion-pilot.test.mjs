@@ -7,7 +7,10 @@ test('priority service pages lead with estimate and customer decision support',(
   const html=page(path);
   assert.ok(html.indexOf('class="service-pagehead-copy"')<html.indexOf('class="site-section service-conversion"'));
   const top=html.slice(html.indexOf('class="service-pagehead-copy"'),html.indexOf('class="site-section service-conversion"'));
-  assert.match(top,/href="(?:\/remodeling-preview)?\/schedule\?project=[^"]+"/);
+  const expected={'/bathroom-remodeling':'Bathroom remodeling','/kitchen-remodeling':'Kitchen remodeling','/shower-conversions':'Shower or bath conversion','/room-conversions':'Room or garage conversion','/finish-carpentry':'Finish carpentry','/custom-cabinetry':'Custom cabinetry and built-ins','/deck-building-outdoor-carpentry':'Deck or outdoor carpentry'}[path];
+  const estimate=top.match(/href="(?:\/remodeling-preview)?\/schedule\?project=([^"]+)"/);
+  assert.ok(estimate,path);
+  assert.equal(decodeURIComponent(estimate[1]),expected,path);
   const start=html.indexOf('class="site-section service-conversion"');
   const section=html.slice(start,html.indexOf('</section>',start));
   assert.match(section,/What happens when you reach out/);
