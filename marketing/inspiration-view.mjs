@@ -16,9 +16,9 @@ export const inspirationPanel=(link,{compact=false}={})=>{
 export const inspirationSummary=(link)=>{
  return '<section class="inspiration-form-summary" data-inspiration-list aria-labelledby="form-inspiration-title">'+
  '<h3 id="form-inspiration-title">My saved inspiration ideas (<span data-inspiration-total>0</span>)</h3>'+
- '<p class="micro">You can edit or remove choices here before sending your project request. These are references, not a finalized order.</p>'+
+ '<p class="micro">Your saved ideas can go with your request.</p>'+
  '<p class="inspiration-status" data-inspiration-status role="status" aria-live="polite">No ideas saved yet.</p>'+
- '<p data-inspiration-empty class="inspiration-empty">No ideas selected yet. <a data-inspiration-link href="'+link('/visual-design-preview')+'#my-inspiration-list">Explore and save design inspiration</a>.</p>'+
+ '<p data-inspiration-empty class="inspiration-empty"><a data-inspiration-link href="'+link('/visual-design-preview')+'#my-inspiration-list">Explore and save design inspiration</a>.</p>'+
  '<ol class="inspiration-items" data-inspiration-items></ol>'+
  '<button type="button" class="site-button outline" data-inspiration-clear hidden>Clear my list</button>'+
  '</section>';

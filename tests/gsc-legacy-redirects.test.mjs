@@ -56,7 +56,7 @@ test('legacy www and apex paths permanently redirect to live relevant pages with
     assert.equal(response.body,'');
    }
   }
-  for(const [path,marker] of [['/','id="services"'],['/concierge','Smaller']]){
+  for(const [path,marker] of [['/','id="services"'],['/concierge','Home repairs']]){
    const response=await request(port,path,'prescottsbestconstruction.com');
    assert.equal(response.status,200,path);
    assert.ok(response.body.includes(marker),path+' contains actual replacement content');

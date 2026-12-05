@@ -4,7 +4,7 @@ import {marketingPage} from '../marketing/site.mjs';
 
 const page=path=>marketingPage('/remodeling-preview'+path,{indexable:true,origin:'https://prescottsbestconstruction.com',cleanPaths:true});
 test('primary service search titles and descriptions address local intent and free estimates',()=>{
- for(const [path,keyword] of [['/kitchen-remodeling','Kitchen Remodeling'],['/bathroom-remodeling','Bathroom Remodeling'],['/finish-carpentry','Finish Carpentry']]){
+ for(const [path,keyword] of [['/kitchen-remodeling','Kitchen Remodeling'],['/bathroom-remodeling','Bathroom Remodeling'],['/finish-carpentry','Finish Carpentry'],['/shower-conversions','Tub-to-Shower Conversions']]){
   const html=page(path);
   const title=html.match(/<title>(.*?)<\/title>/)[1];
   const description=html.match(/<meta name="description" content="([^"]*)"/)[1];

@@ -9,8 +9,8 @@ const page=path=>marketingPage('/remodeling-preview'+path,env);
 
 test('home leads with a useful human introduction and clear contact choice',()=>{
  const html=page('/');
- assert.match(html,/Bathroom and kitchen remodeling, built around your home/);
- assert.match(html,/From walk-in showers and kitchen updates/i);
+ assert.match(html,/Kitchen and bathroom remodeling in Prescott &amp; Prescott Valley|Kitchen and bathroom remodeling in Prescott & Prescott Valley/);
+ assert.match(html,/Work directly with Andrew/i);
  assert.ok(html.indexOf('home-trust-proof')<html.indexOf('HOW CAN WE HELP?'),'real work and reviews precede service grid');
  const actions=html.indexOf('class="cinema-actions"');
  const section=html.slice(actions,actions+900);
@@ -21,8 +21,8 @@ test('home leads with a useful human introduction and clear contact choice',()=>
 
 test('About replaces defensive compliance heading with a genuine local-contractor introduction',()=>{
  const html=page('/about');
- assert.match(html,/A local builder who cares about the details/);
- assert.match(html,/What you can expect from the first conversation/);
+ assert.match(html,/Meet Andrew, your local remodeling contractor/);
+ assert.match(html,/Carpentry is the work Andrew loves/);
  assert.doesNotMatch(html,/What we will not do/);
  assert.match(html,/343141/);
  assert.match(html,/roc\.az\.gov/);
@@ -52,16 +52,16 @@ test('seven service pages have specific homeowner language and relevant FAQs',()
 
 test('Process explains work and proposal without exposing software roadmap or repeating warnings',()=>{
  const html=page('/process');
- assert.match(html,/We put the plan and the numbers in writing/);
- assert.match(html,/we walk through the space with you/);
+ assert.match(html,/Know where your budget goes/);
+ assert.match(html,/walk through the finished project with you/);
  assert.doesNotMatch(html,/developing organized Google Drive sharing/);
  assert.doesNotMatch(html,/general self-service account/);
  assert.doesNotMatch(html,/not a photograph of a completed customer project or a guaranteed final design/);
  assert.doesNotMatch(html,/<figcaption>[^<]*Design concept/);
- assert.match(html,/Deck surfaces: conditions matter/);
- assert.match(html,/Windows: the opening matters/);
+ assert.match(html,/coating manufacturer/);
+ assert.match(html,/flashing and drainage/);
  assert.match(html,/STEP 01/);
- assert.match(html,/STEP 05/);
+ assert.match(html,/STEP 04/);
 });
 
 test('budget retry is warm but preserves the real API route and privacy-safe calculations',async()=>{

@@ -44,7 +44,7 @@ test('estimate, process, holiday and consultation link to real tools instead of 
  assert.ok(budgetSelect);
  assert.doesNotMatch(budgetSelect,/Custom cabinetry|Decks & outdoor carpentry/);
  const process=page('/process');
- assert.match(process,/Ask whether a personalized concept would help/);
+ assert.match(process,/Explore design ideas/);
  const holiday=page('/holiday-lighting');
  assert.match(holiday,/Preview the display on your own home/);
  assert.match(holiday,/holiday-lighting\/design/);

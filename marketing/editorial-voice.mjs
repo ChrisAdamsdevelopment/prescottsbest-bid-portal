@@ -8,7 +8,7 @@ const entries={
   faqs:[sharedBudget,['Can I replace my tub with a walk-in shower?','Often, yes. We will look at the floor height, drain position, plumbing and the space available so you understand which shower-entry options may work.'],sharedContract]
  },
  '/kitchen-remodeling':{
-  approach:'A better kitchen is not always a bigger kitchen. Sticking drawers, dark worktops and awkward corners can make cooking a chore. We can look at cabinet storage, countertop space, lighting and how people move through the room before talking about what to replace.',
+  approach:'Sticking drawers, dark countertops and awkward corners can make cooking a chore. We can look at cabinet storage, countertop space, lighting and how people move through the room before talking about what to replace.',
   faqs:[sharedBudget,['Can we keep our kitchen layout?','Keeping the sink and appliances where they are can sometimes leave more of your budget for cabinets, counters and lighting. We will measure the room and look at the tradeoffs with you.'],sharedContract]
  },
  '/shower-conversions':{

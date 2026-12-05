@@ -79,19 +79,20 @@ if(lead){
   if(fallback)fallback.hidden=liveDelivery;
  }).catch(()=>{liveDelivery=false;if(fallback)fallback.hidden=false;sendButton.textContent='Open email draft instead';});
  let requestId=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString().slice(2);
+ const qs=new URLSearchParams(location.search);
+ const requestedProject=qs.get('project');
+ const select=lead.querySelector('#lead-project');
+ const explicitProject=Boolean(requestedProject&&select&&[...select.options].some(o=>o.value===requestedProject));
+ if(explicitProject)select.value=requestedProject;
+ if(qs.get('preview')==='1'&&previewBox)previewBox.checked=true;
+ const readDraft=key=>{try{return JSON.parse(sessionStorage.getItem(key)||'null')}catch{return null}};
+ const note=lead.querySelector('#lead-notes');
  try{
-  const saved=JSON.parse(sessionStorage.getItem('pbc_budget_draft')||'null');
-  const plan=JSON.parse(sessionStorage.getItem('pbc_planning_draft')||'null');
-  const note=lead.querySelector('#lead-notes');
-  const storm=JSON.parse(sessionStorage.getItem('pbc_storm_draft')||'null');
-  const qs=new URLSearchParams(location.search);
-  if(qs.get('preview')==='1'&&previewBox)previewBox.checked=true;
-  const requestedProject=qs.get('project');
-  if(requestedProject&&qs.get('preview')==='1'){
-   const select=lead.querySelector('#lead-project');
-   if(select&&[...select.options].some(o=>o.value===requestedProject))select.value=requestedProject;
-  }
-  const savedVisual=qs.get('preview')==='1'?sessionStorage.getItem('pbc_visual_preview_draft'):null;
+  const saved=explicitProject?null:readDraft('pbc_budget_draft');
+  const plan=explicitProject?null:readDraft('pbc_planning_draft');
+  const storm=explicitProject?null:readDraft('pbc_storm_draft');
+  let savedVisual=null;
+  if(qs.get('preview')==='1'){try{savedVisual=sessionStorage.getItem('pbc_visual_preview_draft')}catch{}}
   if(savedVisual){note.value=('Visual style preferences: '+savedVisual+'\n').slice(0,1600);}
   if(storm){
    const category=lead.querySelector('#lead-project');
@@ -101,8 +102,7 @@ if(lead){
   }
   if(saved&&!storm&&!savedVisual&&qs.get('preview')!=='1')note.value='I explored a RESEARCH-ONLY budget for '+saved.project+' ('+saved.range+'). Please discuss actual project conditions and pricing.\n';
   if(plan)note.value+=(note.value?'\n':'')+'My planning worksheet: '+plan.project+'; priority: '+plan.priority+'; timing: '+plan.timing+'; conditions: '+plan.condition+'.\n';
-  const holiday=new URLSearchParams(location.search).get('from')==='holiday'?
-   JSON.parse(sessionStorage.getItem('pbc_holiday_draft')||'null'):null;
+  const holiday=!explicitProject&&qs.get('from')==='holiday'?readDraft('pbc_holiday_draft'):null;
   if(holiday){
    const category=lead.querySelector('#lead-project');if(category)category.value='Holiday lighting design and installation';
    note.value=('Holiday lighting design preferences — package: '+String(holiday.package||'not sure')+
@@ -116,7 +116,7 @@ if(lead){
  }catch{}
  const draft=()=>{
   const data=Object.fromEntries(new FormData(lead).entries());
-  return ['Hello Chris, I would like to discuss a project with Prescott’s Best Construction.',
+  return ['Hello Andrew, I would like to discuss a project with Prescott’s Best Construction.',
    'Name: '+(data.name||''),'Email: '+(data.email||''),'Phone: '+(data.phone||''),
    'Project: '+(data.project||''),'Visual design preview requested: '+(previewBox?.checked?'Yes — please confirm availability and scope':'No'),
    'Details: '+(data.notes||''),
@@ -204,3 +204,13 @@ if(planner){
   try{sessionStorage.setItem('pbc_planning_draft',JSON.stringify(data));}catch{}
  });
 }
+
+// Direct links to design selectors open their containing disclosure.
+function revealDesignTarget(){
+ try{
+  const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const group=target?.closest('details.service-design-options');
+  if(group&&!group.open){group.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))}
+ }catch{}
+}
+revealDesignTarget();window.addEventListener('hashchange',revealDesignTarget);

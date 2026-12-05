@@ -57,7 +57,7 @@ export function andrewReel(link,compact=false){
 }
 export function realProjectsHomeSection(link){
  return '<section class="pbc-real-home-section" aria-labelledby="pbc-real-home-title"><div class="pbc-real-home-head"><span class="kicker">OUR PROJECTS</span>'+
- '<h2 id="pbc-real-home-title">Thoughtful craftsmanship. Beautiful spaces.</h2><p>A brighter kitchen, a more comfortable bathroom, a deck made for gathering. Explore the details that make a home feel more like yours.</p></div>'+
+ '<h2 id="pbc-real-home-title">Explore our remodeling projects</h2><p>See kitchens, bathrooms and outdoor spaces from our project gallery.</p></div>'+
  '<div class="pbc-real-home-pictures"><a href="'+link('/projects/gallery')+'#project-bathroom">'+img('bathroom-before-after-after','Completed updated bathroom with bright white vanity')+'<strong>Bathroom transformations</strong></a>'+
  '<a href="'+link('/projects/gallery')+'#finished-work">'+img('deck-stone-fireplace','Covered outdoor fireplace and seating')+'<strong>Decks & outdoor living</strong></a>'+
  '<a href="'+link('/projects/gallery')+'#finished-work">'+img('kitchen-white-cabinets','White kitchen cabinetry and working island')+'<strong>Kitchen craftsmanship</strong></a></div>'+
@@ -65,18 +65,18 @@ export function realProjectsHomeSection(link){
 }
 export function realProjectsDirectorySection(link){
  return '<section class="pbc-real-directory-callout" aria-label="Project photo collection">'+
- '<div><span class="kicker">OUR PROJECT GALLERY</span><h2>Before, after, and everything that makes a space yours.</h2>'+
+ '<div><span class="kicker">OUR PROJECT GALLERY</span><h2>Before and after: our project gallery</h2>'+
  '<p>Explore room transformations, before-and-after photographs and the details of Andrew’s craftsmanship.</p>'+
  '<a class="site-button primary" href="'+link('/projects/gallery')+'">Explore the project gallery</a></div>'+
  '<a class="pbc-real-directory-image" href="'+link('/projects/gallery')+'#finished-work">'+img('deck-stone-fireplace','Covered deck and stone fireplace')+'</a></section>';
 }
 export function realProjectServiceSection(path,link){
  const rows={
- '/bathroom-remodeling':['bathroom-before-after-after','A bathroom that feels completely different','Explore the before and after of a bathroom remodel.','bathroom'],
+ '/bathroom-remodeling':['bathroom-before-after-after','Bathroom renovation','Explore the before and after of a bathroom remodel.','bathroom'],
  '/shower-conversions':['crystal-creek-shower','Thoughtful shower craftsmanship','See the tiled shower at Crystal Creek.','interior'],
- '/kitchen-remodeling':['kitchen-white-cabinets','A kitchen made for living in','Explore finished cabinetry, counters and kitchen details.','kitchen'],
- '/deck-building-outdoor-carpentry':['deck-stone-fireplace','Outdoor living made for gathering','See a covered deck with a fireplace and room to gather.','deck'],
- '/room-conversions':['room-conversion-before-after-after','A room with a new purpose','Explore the possibilities of a room conversion.','conversion']
+ '/kitchen-remodeling':['kitchen-white-cabinets','Kitchen cabinetry and counters','Explore finished cabinetry, counters and kitchen details.','kitchen'],
+ '/deck-building-outdoor-carpentry':['deck-stone-fireplace','Covered deck and outdoor fireplace','See a covered deck with a fireplace and room to gather.','deck'],
+ '/room-conversions':['room-conversion-before-after-after','Room conversion','Explore the possibilities of a room conversion.','conversion']
  };
  const item=rows[path];if(!item)return '';
  return '<section class="pbc-real-service-proof"><div><span class="kicker">FROM OUR PROJECT GALLERY</span>'+

@@ -14,7 +14,7 @@ export function accessibleRemodelingPage(link){
   lead+'<section class="site-section new-concept-hero"><div class="new-concept-hero-copy"><span class="kicker">PLANNED FOR DAILY LIFE</span>'+
   '<h2>Less struggle. More comfort.</h2><p>There is no single bathroom layout that works for everyone. Tell us what is difficult in the space today, and which changes would make the biggest difference.</p>'+
   '<p>We’ll look at how the door opens, how someone moves around the room, where the plumbing runs, and what the floor can accommodate.</p>'+
-  '<a class="site-button primary" href="'+link('/schedule')+'">Tell us what needs to change</a></div>'+
+  '<a class="site-button primary" href="'+link('/schedule')+'">Get a free on-site estimate</a></div>'+
   conceptMediaFigure('access-shower-wide',{hero:true,extraClass:'new-hero-picture'})+'</section>'+
   '<section class="site-section"><div class="section-heading"><span class="kicker">START WITH WHAT MATTERS</span>'+
   '<h2>Simple choices can change how a room feels</h2><p>These are possibilities to discuss—not a checklist every homeowner has to follow.</p></div>'+
@@ -41,9 +41,9 @@ export function accessibleRemodelingPage(link){
   '<section class="site-section new-split"><div><span class="kicker">EVERYDAY KITCHENS</span><h2>Make the kitchen easier to move around in.</h2>'+
   '<p>Thoughtful storage, comfortable work surfaces, clear circulation and lighting can make a big difference. Bring photos of what feels awkward in your kitchen and the things you want to keep.</p>'+
   '<p><a href="'+link('/kitchen-remodeling')+'">Explore kitchen remodeling</a>.</p></div>'+conceptMediaFigure('access-kitchen')+'</section>'+
-  '<section class="site-section homeowner-project-story"><div><span class="kicker">A REAL PRESCOTT-AREA PROJECT</span><h2>Crystal Creek: a home the owners wanted to stay in.</h2>'+
+  '<section class="site-section homeowner-project-story"><div><span class="kicker">CRYSTAL CREEK REMODEL</span><h2>Crystal Creek: a home the owners wanted to stay in.</h2>'+
   '<p>That project’s original story describes a level-entry shower, wheelchair-accessible closet and difficult work under the existing floor. The goal was not just a prettier bathroom—it was helping the homeowners stay in familiar surroundings.</p>'+
-  '<a class="site-button outline" href="'+link('/projects/crystal-creek-accessible-remodel')+'">Read the Crystal Creek story</a></div></section>'+
+  '<a class="site-button outline" href="'+link('/projects/crystal-creek-accessible-remodel')+'">Read the Crystal Creek story</a><p><a class="site-button primary" href="'+link('/schedule')+'">Get a free on-site estimate</a></p></div></section>'+
   '<section class="site-section new-checklist"><h2>What helps us prepare for a conversation?</h2>'+
   '<p>A few photos and simple notes are enough to start. Think about the doorway, the current tub or shower, what feels difficult to reach, and whether you want to keep any existing fixtures. You never need to share private medical details through the website.</p>'+
   '<p>We’ll talk about the options, take measurements and put the agreed work in writing. Our visuals are starting points; the site visit determines what is practical in your home.</p></section>'+

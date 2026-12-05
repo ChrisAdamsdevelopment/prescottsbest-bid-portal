@@ -20,7 +20,8 @@ test('homepage places verified trust and remodeling work before seasonal offers'
  const nav=home.match(/<nav class="desktop-nav"[^>]*>(.*?)<\/nav>/)?.[1]||'';
  assert.match(nav,/Our Projects/);
  assert.match(nav,/Get an Estimate/);
- assert.doesNotMatch(nav,/Holiday Lights|Design Center/);
+ assert.match(nav,/Holiday Lighting/);
+ assert.doesNotMatch(nav,/Design Center/);
 });
 test('Design Center offers six categories, saved ideas and cross-navigation on every design page',()=>{
  const paths=['/visual-design-preview','/kitchen-remodeling','/custom-cabinetry','/deck-building-outdoor-carpentry','/holiday-lighting','/holiday-lighting/design'];

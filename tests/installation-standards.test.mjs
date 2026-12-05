@@ -7,9 +7,9 @@ const page=(path)=>marketingPage('/remodeling-preview'+(path==='/'?'':path),{
 
 test('home explains installation-specific warranty eligibility without selling a new blanket warranty',()=>{
  const html=page('/');
- assert.match(html,/The part you don’t see can matter the most/);
- assert.match(html,/manufacturer warranties/);
- assert.match(html,/right materials, the right conditions/);
+ assert.match(html,/Built to hold up over time/);
+ assert.match(html,/coating manufacturer/);
+ assert.match(html,/surface preparation, temperature and curing/);
  assert.match(html,/id="pbc-quality-home-heading"/);
  assert.match(html,/href="\/remodeling-preview\/process#installation-details"/);
  assert.doesNotMatch(html,/we guarantee your warranty|lifetime workmanship warranty|free guaranteed warranty/i);
@@ -18,10 +18,10 @@ test('home explains installation-specific warranty eligibility without selling a
 test('process tells real deck coating/window/shower stories without inventing warranty terms',()=>{
  const html=page('/process');
  assert.match(html,/id="installation-details"/);
- for(const copy of ['Deck surfaces: conditions matter','Windows: the opening matters','Showers: what is behind the tile?','preparing the surface','flashing','product documentation']){
+ for(const copy of ['coating manufacturer','surface preparation','drain, pan and waterproofing','flashing and drainage','installation instructions']){
   assert.ok(html.includes(copy),copy);
  }
- assert.match(html,/Every product has its own written terms/);
+ assert.match(html,/product’s warranty/);
  assert.doesNotMatch(html,/2-year workmanship warranty|guaranteed manufacturer's coverage|lifetime guarantee/i);
 });
 

@@ -11,6 +11,6 @@ test('public marketing uses positive project language without defensive authenti
   assert.doesNotMatch(visible,forbidden,path);
  }
  const home=marketingPage('/remodeling-preview',{indexable:true,origin:'https://prescottsbestconstruction.com',cleanPaths:true});
- assert.match(home,/Thoughtful craftsmanship\. Beautiful spaces\./);
+ assert.match(home,/Explore our remodeling projects/);
  assert.match(home,/Explore our project gallery/);
 });
