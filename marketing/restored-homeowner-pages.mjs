@@ -33,7 +33,7 @@ export function accessibleRemodelingPage(link){
  '<section class="site-section accessible-video"><div class="section-heading"><span class="kicker">A QUICK LOOK AT THE POSSIBILITIES</span><h2>Twenty seconds of ideas for a more comfortable home.</h2><p>A short, silent concept video showing planning ideas from the bathroom to the entryway. Play it here, with captions available for each scene.</p></div>'+
  '<figure class="accessible-reel"><video controls playsinline preload="metadata" width="1280" height="720" poster="/site-assets/remodeling-concepts/accessibility-design-reel-poster.webp" aria-label="Accessible remodeling design concepts, a 20-second silent visual overview">'+
  '<source src="/site-assets/remodeling-concepts/accessibility-design-reel.mp4" type="video/mp4">'+
- '<track kind="captions" src="/site-assets/remodeling-concepts/accessibility-design-reel.vtt" srclang="en" label="Visual descriptions" default>'+ 'Your browser does not support video. Explore the concept images below.</video><figcaption>Short design-concept video · Illustrative ideas, not construction footage.</figcaption></figure></section>'+
+ '<track kind="captions" src="/site-assets/remodeling-concepts/accessibility-design-reel.vtt" srclang="en" label="Visual descriptions" default>'+ 'Your browser does not support video. Explore the concept images below.</video><figcaption>Accessible remodeling design ideas</figcaption></figure></section>'+
   '<section class="site-section new-split reverse"><div><span class="kicker">BEYOND THE BATHROOM</span><h2>Look at the whole route through the home.</h2>'+
   '<p>A level walkway, a good handrail, well-lit entry and wide-enough door can make coming home easier. We can discuss practical improvements to the parts of the house you use most often.</p>'+
   '<p>Any structural, electrical or accessibility-specific work is planned for the property and the people who will use it.</p></div>'+
@@ -83,7 +83,7 @@ export function prescottPermitGuidePage(link){
 }
 export function crystalCreekCaseStudyPage(link){
  return {title:'Crystal Creek Accessible Bathroom & Closet | Prescott’s Best',description:'See how Prescott’s Best Construction reworked floor framing in a tight two-foot crawlspace to build a flush, wheelchair-accessible shower and closet in Crystal Creek.',kind:'blog',headline:'A Home Designed to Stay In — Crystal Creek Accessible Bathroom',published:'2026-10-31',modified:'2026-11-18',body:
- header('REAL PROJECT STORY · CRYSTAL CREEK','A Home Designed to Stay In.','The owners loved their home. They needed it to work differently so they could stay there. That meant looking beyond the visible tile and fixtures—and solving a difficult structural problem beneath the floor.')+
+ header('PROJECT STORY · CRYSTAL CREEK','A Home Designed to Stay In.','The owners loved their home. They needed it to work differently so they could stay there. That meant looking beyond the visible tile and fixtures—and solving a difficult structural problem beneath the floor.')+
  '<article class="site-section site-article new-article"><h2>Start with the homeowner’s goal.</h2>'+
  '<p>When these Crystal Creek homeowners reached out to us, they were considering moving out of a house they wanted to keep because changing mobility needs had made everyday spaces harder to use. Andrew worked with them on a practical layout built around comfortable wheelchair access.</p>'+
  '<p>The project brought together a wheelchair-accessible closet, a spacious walk-in shower with a flush, level entry, and a specialized toilet. Every decision focused on making the house easier and safer to live in every day—not just giving the room a new look.</p>'+
@@ -93,8 +93,8 @@ export function crystalCreekCaseStudyPage(link){
  '<h2>What made the result matter.</h2>'+
  '<p>Clean tile work, accessible fixtures, and custom finish details completed the bathroom and closet. The real outcome, though, was much more personal: the homeowners could stay in the home and neighborhood they loved, with everyday spaces built around how they actually live.</p>'+
  '<p>Every accessibility remodel starts with different framing, drainage, and floor elevations. This project is a good example of why careful on-site measurements, subfloor inspection, and an honest conversation about your daily routine belong at the very beginning of the plan.</p>'+
- '<div class="project-media-note"><h3>Watch the real work here</h3>'+
- '<p>The real construction video and jobsite photographs appear below on this page, so you can see the work without leaving our website. Every home’s framing and subfloor conditions are different, so we check what is beneath the existing floor before confirming a shower-entry plan.</p>'+
+ '<div class="project-media-note"><h3>Watch the project take shape</h3>'+
+ '<p>Follow the shower construction and explore the project photographs below. Every home’s framing and subfloor conditions are different, so we check what is beneath the existing floor before confirming a shower-entry plan.</p>'+
  '<a class="site-button outline" href="#pbc-project-reel-crystalProgress">Watch the project media and browse photos</a></div>'+
  '<section class="real-project-teaser" aria-labelledby="crystal-creek-proof-title"><span class="kicker">FROM OUR OWN JOBSITE · ORIGINAL INSTAGRAM POSTS</span>'+
  '<h2 id="crystal-creek-proof-title">See the build, not just the finished tile.</h2>'+
@@ -107,8 +107,8 @@ export function crystalCreekCaseStudyPage(link){
  cta(link,'Let’s talk about what would help at home.','We will listen to what needs to change, look at what your home’s structure can accommodate, and help you sort through the options.')};
 }
 export function projectsIndexPage(link){
- return {title:'Real Remodeling Work & Project Stories | Prescott’s Best',description:'Explore original Crystal Creek shower construction footage, a precision window-casing reel and real project stories from Prescott’s Best Construction in the Prescott area.',body:
- header('THE WORK AND THE STORIES BEHIND IT','Built for how people really live.','Real project stories and original workshop footage show how our work takes shape. Planning concepts are labeled separately so you can always tell finished jobs from design inspiration.')+
+ return {title:'Remodeling Work & Project Stories | Prescott’s Best',description:'Explore original Crystal Creek shower construction footage, a precision window-casing reel and project stories from Prescott’s Best Construction in the Prescott area.',body:
+ header('THE WORK AND THE STORIES BEHIND IT','Built for how people really live.','Explore our project stories and workshop footage to discover how thoughtful planning and careful craftsmanship come together.')+
  '<section class="site-section new-project-card"><div><span class="kicker">FEATURED PROJECT · CRYSTAL CREEK</span>'+
  '<h2>Helping homeowners stay in the place they love.</h2>'+
  '<p>A wheelchair-accessible closet and level-entry shower called for careful work under the floor, including hand-excavated concrete support posts in a tight crawlspace. The challenge was worth solving because it helped the homeowners remain in their familiar home.</p>'+
@@ -116,11 +116,11 @@ export function projectsIndexPage(link){
  '<a class="site-button outline" href="'+link('/projects/crystal-creek-accessible-remodel')+'#pbc-project-reel-crystalProgress">Watch project video and see photos</a></div></div></section>'+
  '<section class="site-section real-project-teaser" aria-labelledby="real-casing-title"><div><span class="kicker">ORIGINAL WORKSHOP FOOTAGE · FINISH CARPENTRY</span>'+
  '<h2 id="real-casing-title">Precision window and door casings start at the workbench.</h2>'+
- '<p>Watch the original shop reel showing measured pieces and preassembled trim corners before installation. This is real process footage—not a concept rendering.</p>'+
+ '<p>Watch the original shop reel showing measured pieces and preassembled trim corners before installation.</p>'+
  '<div class="site-actions"><a class="site-button primary" href="'+link('/projects/precision-window-casings')+'">See the craftsmanship story</a>'+
  '<a class="site-button outline" href="'+link('/finish-carpentry')+'">Explore finish carpentry</a></div></div></section>'+
  '<section class="site-section"><div class="section-heading"><span class="kicker">EXPLORE MATERIALS AND LAYOUTS</span>'+
- '<h2>Design ideas you can make your own.</h2><p>These images are planning concepts—not photographs of our completed jobs. They can help you compare the kind of layout and finishes you would enjoy at home.</p></div>'+
+ '<h2>Design ideas you can make your own.</h2><p>Explore layouts, materials and finishes you might enjoy in your own home.</p></div>'+
  '<div class="concept-feature-grid">'+conceptMediaFigure('access-shower-wide')+conceptMediaFigure('builtins-living')+conceptMediaFigure('access-kitchen')+'</div></section>'+
  cta(link,'Have a project in mind?','Tell us what you are trying to achieve and ask about work similar to yours.')};
 }

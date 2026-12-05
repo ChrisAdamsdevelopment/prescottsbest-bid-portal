@@ -64,7 +64,7 @@ test('six holiday close-ups have honest descriptions and valid image gallery str
  assert.equal(holidayCloseups.length,6);
  assert.match(page,/"@type":"ImageGallery"/);
  assert.match(page,/What different holiday lights look like on a house/);
- assert.match(page,/not photographs of completed Prescott/);
+ assert.match(page,/Compare six close-up lighting styles on sample homes/);
  for(const img of holidayCloseups){
   assert.ok(img.alt.length>=75);
   assert.ok(img.caption.length>=45);

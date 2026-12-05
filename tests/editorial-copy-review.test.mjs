@@ -15,8 +15,8 @@ test('home leads with a useful human introduction and clear contact choice',()=>
  const actions=html.indexOf('class="cinema-actions"');
  const section=html.slice(actions,actions+900);
  assert.ok(section.indexOf('Get a free on-site estimate')>=0);
- assert.ok(section.indexOf('See real project stories')>=0);
- assert.ok(section.indexOf('Get a free on-site estimate')<section.indexOf('See real project stories'));
+ assert.ok(section.indexOf('Explore our project stories')>=0);
+ assert.ok(section.indexOf('Get a free on-site estimate')<section.indexOf('Explore our project stories'));
 });
 
 test('About replaces defensive compliance heading with a genuine local-contractor introduction',()=>{

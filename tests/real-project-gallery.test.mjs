@@ -41,10 +41,10 @@ test('all owner-supplied photo evidence has a reachable gallery route and compar
  assert.equal(realGalleryAssetNames.length,29);
 });
 test('real project routes surface the work from homepage, project index and services',()=>{
- assert.match(page('/'),/Browse real projects and before\/after photos/);
- assert.match(page('/projects'),/NEW · REAL PROJECT GALLERY/);
+ assert.match(page('/'),/Explore our project gallery/);
+ assert.match(page('/projects'),/OUR PROJECT GALLERY/);
  for(const service of ['/bathroom-remodeling','/kitchen-remodeling','/room-conversions','/deck-building-outdoor-carpentry','/shower-conversions']){
-  assert.match(page(service),/See real project photos/,service);
+  assert.match(page(service),/Explore project photos/,service);
  }
 });
 test('every approved real photo derivative is a compressed local WebP, not the raw inbox',async()=>{

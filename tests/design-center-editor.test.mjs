@@ -18,7 +18,7 @@ test('homepage places verified trust and remodeling work before seasonal offers'
  assert.match(home,/href="\/remodeling-preview\/holiday-lighting"/);
  assert.match(home,/href="\/remodeling-preview\/holiday-lighting\/design"/);
  const nav=home.match(/<nav class="desktop-nav"[^>]*>(.*?)<\/nav>/)?.[1]||'';
- assert.match(nav,/Real Projects/);
+ assert.match(nav,/Our Projects/);
  assert.match(nav,/Get an Estimate/);
  assert.doesNotMatch(nav,/Holiday Lights|Design Center/);
 });

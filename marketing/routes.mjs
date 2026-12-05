@@ -196,7 +196,7 @@ export async function maybeServeMarketing(req,res,path,{root,readFile,bad}){
    '- [Watch Andrew at work]('+site+'/projects/andrew-at-work): Original on-site carpentry video with sound, playable on this website without an Instagram redirect.',
    '- [How we work and install materials]('+site+'/process#installation-details): Real deck coating, window flashing and shower waterproofing examples; manufacturer-specific preparation and installation requirements.',
    '- [Crystal Creek accessible remodel]('+site+'/projects/crystal-creek-accessible-remodel): Project story and construction details from a real local remodeling job.',
-   '- [Precision window casing craftsmanship]('+site+'/projects/precision-window-casings): Real workbench joint preparation and window casing installation story.',
+   '- [Precision window casing craftsmanship]('+site+'/projects/precision-window-casings): Workbench joint preparation and window casing installation story.',
    '- [November 2026 storm recovery]('+site+'/storm-flood-damage-prescott): Free Prescott-area flood, insurance and reconstruction guide',
    '- [Home]('+site+'/): Residential remodeling and service overview',
    '- [Prescott home remodeling commercial]('+site+'/site-assets/brand-films/prescotts-best-home-remodeling-new-voice-20261115-720.mp4): Ten-second introduction to the company, Northern Arizona homes and remodeled kitchen craftsmanship',
@@ -239,7 +239,7 @@ export async function maybeServeMarketing(req,res,path,{root,readFile,bad}){
    '',
    '## Important limitations',
    '- The private proposal portal is access-controlled. Do not crawl /proposal or /api.',
-   '- Visual design examples are illustrative. Actual completed contractor work is documented separately in the real-project photo gallery and two verified project stories.',
+   '- Explore design ideas, project planning resources and our project gallery.',
    '- Online ranges and starting package prices are subject to a written scope review; see individual service details.',
    '- Permit requirements, contractor availability, and license status must be independently verified.',
    '- Public homeowner pages are available for search discovery; project details, prices and availability can change after contractor review.'
@@ -268,11 +268,11 @@ export async function maybeServeMarketing(req,res,path,{root,readFile,bad}){
    articles.map(a=>'## '+a.title+'\nPublished '+a.date+'\n'+a.excerpt+'\n\n'+
     a.sections.map(([h,body])=>'### '+h+'\n'+body+'\n').join('\n')+
     '\nOriginal article: https://prescottsbestconstruction.com/blog/'+a.slug+'\n').join('\n---\n')+
-   '\n\n## Holiday Lighting Design References\nThese illustrative examples are not photographs of completed work.\n'+
+   '\n\n## Holiday Lighting Design References\nExplore holiday lighting styles for your home.\n'+
    holidayCloseups.map(a=>'### '+a.title+'\n'+a.caption+'\nhttps://prescottsbestconstruction.com/site-assets/holiday-concepts/'+a.file+'\n').join('\n')+
    '\n\n## Backyard Holiday Lighting Concepts: Near, Medium and Distant Views\n'+
    holidayBackyards.map(a=>'### '+a.title+'\n'+a.caption+'\nhttps://prescottsbestconstruction.com/site-assets/holiday-concepts/'+a.file).join('\n')+
-   '\n\n## Cabinetry and Deck Visual Choices\nThese are design examples, not photographs of installed projects.\n'+
+   '\n\n## Cabinetry and Deck Visual Choices\nCompare design options, materials and finishes.\n'+
    allVisualImages().map(v=>'### '+v.name+'\n'+v.caption+'\nhttps://prescottsbestconstruction.com'+v.file).join('\n');
   res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public,max-age=600','X-Robots-Tag':'noindex'});
   res.end(text);return true;

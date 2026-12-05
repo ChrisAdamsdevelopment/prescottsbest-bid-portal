@@ -47,8 +47,8 @@ export function andrewReel(link,compact=false){
  return '<section class="pbc-reel-feature'+(compact?' pbc-reel-home':'')+'" id="andrew-at-work">'+
  '<div class="pbc-reel-copy"><span class="kicker">THE HANDS BEHIND THE WORK</span>'+
  '<h2>Watch Andrew at work.</h2>'+
- '<p>It is the measuring, the fit, the little adjustments, and the extra look before a piece goes into place. Here is a real glimpse of how Andrew approaches the job.</p>'+
- '<p>Thirty-two seconds. Real work. Hear the original company reel, right here on our site.</p>'+
+ '<p>It is the measuring, the fit, the little adjustments, and the extra look before a piece goes into place. See how Andrew approaches the job.</p>'+
+ '<p>Watch Andrew’s craftsmanship in action.</p>'+
  '<div class="site-actions"><a class="site-button primary" href="'+link('/projects/gallery')+'">Explore the finished projects</a>'+
  '<a class="site-button outline" href="'+link('/schedule')+'">Talk about your project</a></div></div>'+
  '<figure class="pbc-reel-player"><video controls playsinline preload="none" poster="'+dir+'andrew-craftsmanship-poster.webp" width="638" height="360" aria-label="Andrew at work, original Prescott\'s Best Construction reel with sound">'+
@@ -56,64 +56,64 @@ export function andrewReel(link,compact=false){
  '<figcaption>Original Prescott’s Best Construction reel · Sound available · Plays here, without leaving the site</figcaption></figure></section>';
 }
 export function realProjectsHomeSection(link){
- return '<section class="pbc-real-home-section" aria-labelledby="pbc-real-home-title"><div class="pbc-real-home-head"><span class="kicker">REAL PROJECTS · NOT RENDERINGS</span>'+
- '<h2 id="pbc-real-home-title">See what the work looks like when it’s real.</h2><p>A brighter kitchen. A room made useful. A deck built for time outside. These are photographs from actual Prescott’s Best projects.</p></div>'+
+ return '<section class="pbc-real-home-section" aria-labelledby="pbc-real-home-title"><div class="pbc-real-home-head"><span class="kicker">OUR PROJECTS</span>'+
+ '<h2 id="pbc-real-home-title">Thoughtful craftsmanship. Beautiful spaces.</h2><p>A brighter kitchen, a more comfortable bathroom, a deck made for gathering. Explore the details that make a home feel more like yours.</p></div>'+
  '<div class="pbc-real-home-pictures"><a href="'+link('/projects/gallery')+'#project-bathroom">'+img('bathroom-before-after-after','Completed updated bathroom with bright white vanity')+'<strong>Bathroom transformations</strong></a>'+
  '<a href="'+link('/projects/gallery')+'#finished-work">'+img('deck-stone-fireplace','Covered outdoor fireplace and seating')+'<strong>Decks & outdoor living</strong></a>'+
  '<a href="'+link('/projects/gallery')+'#finished-work">'+img('kitchen-white-cabinets','White kitchen cabinetry and working island')+'<strong>Kitchen craftsmanship</strong></a></div>'+
- '<div class="site-actions"><a class="site-button primary" href="'+link('/projects/gallery')+'">Browse real projects and before/after photos</a></div></section>'+andrewReel(link,true);
+ '<div class="site-actions"><a class="site-button primary" href="'+link('/projects/gallery')+'">Explore our project gallery</a></div></section>'+andrewReel(link,true);
 }
 export function realProjectsDirectorySection(link){
- return '<section class="pbc-real-directory-callout" aria-label="Real project photo collection">'+
- '<div><span class="kicker">NEW · REAL PROJECT GALLERY</span><h2>Before, after, and everything that makes a space yours.</h2>'+
- '<p>Browse authentic project photographs from the company’s Google Business Profile gallery, see real room transformations, and watch Andrew work without leaving this website.</p>'+
- '<a class="site-button primary" href="'+link('/projects/gallery')+'">See the real project gallery</a></div>'+
- '<a class="pbc-real-directory-image" href="'+link('/projects/gallery')+'#finished-work">'+img('deck-stone-fireplace','A real covered deck and stone fireplace')+'</a></section>';
+ return '<section class="pbc-real-directory-callout" aria-label="Project photo collection">'+
+ '<div><span class="kicker">OUR PROJECT GALLERY</span><h2>Before, after, and everything that makes a space yours.</h2>'+
+ '<p>Explore room transformations, before-and-after photographs and the details of Andrew’s craftsmanship.</p>'+
+ '<a class="site-button primary" href="'+link('/projects/gallery')+'">Explore the project gallery</a></div>'+
+ '<a class="pbc-real-directory-image" href="'+link('/projects/gallery')+'#finished-work">'+img('deck-stone-fireplace','Covered deck and stone fireplace')+'</a></section>';
 }
 export function realProjectServiceSection(path,link){
  const rows={
- '/bathroom-remodeling':['bathroom-before-after-after','A bathroom that feels completely different','See the before and after of a real bathroom remodel.','bathroom'],
- '/shower-conversions':['crystal-creek-shower','Real shower work, not a concept image','See the tiled shower at Crystal Creek.','interior'],
- '/kitchen-remodeling':['kitchen-white-cabinets','A kitchen made for living in','Explore real finished cabinetry, counters and kitchen details.','kitchen'],
- '/deck-building-outdoor-carpentry':['deck-stone-fireplace','Outdoor living, done for real','See a covered deck with a fireplace and room to gather.','deck'],
- '/room-conversions':['room-conversion-before-after-after','A room with a new purpose','See the difference in an actual room conversion.','conversion']
+ '/bathroom-remodeling':['bathroom-before-after-after','A bathroom that feels completely different','Explore the before and after of a bathroom remodel.','bathroom'],
+ '/shower-conversions':['crystal-creek-shower','Thoughtful shower craftsmanship','See the tiled shower at Crystal Creek.','interior'],
+ '/kitchen-remodeling':['kitchen-white-cabinets','A kitchen made for living in','Explore finished cabinetry, counters and kitchen details.','kitchen'],
+ '/deck-building-outdoor-carpentry':['deck-stone-fireplace','Outdoor living made for gathering','See a covered deck with a fireplace and room to gather.','deck'],
+ '/room-conversions':['room-conversion-before-after-after','A room with a new purpose','Explore the possibilities of a room conversion.','conversion']
  };
  const item=rows[path];if(!item)return '';
- return '<section class="pbc-real-service-proof"><div><span class="kicker">FROM OUR REAL PROJECT GALLERY</span>'+
+ return '<section class="pbc-real-service-proof"><div><span class="kicker">FROM OUR PROJECT GALLERY</span>'+
  '<h2>'+esc(item[1])+'</h2><p>'+esc(item[2])+'</p>'+
- '<a class="site-button outline" href="'+link('/projects/gallery')+'#'+(item[3]==='bathroom'?'project-bathroom':'finished-work')+'">See real project photos</a></div>'+
+ '<a class="site-button outline" href="'+link('/projects/gallery')+'#'+(item[3]==='bathroom'?'project-bathroom':'finished-work')+'">Explore project photos</a></div>'+
  img(item[0],item[1])+'</section>';
 }
 export function realProjectGalleryPage(link){
- return {title:'Real Remodeling Photos, Before & After | Prescott’s Best Construction',
- description:'See real Prescott’s Best Construction bathroom, kitchen, room conversion and outdoor deck projects. Browse before-and-after comparisons and watch Andrew at work.',
- body:'<header class="pbc-real-gallery-hero"><div><span class="kicker">PRESCOTT’S BEST · REAL LOCAL WORK</span>'+
- '<h1>Real spaces. Real transformations.</h1>'+
- '<p>We would rather show you the work than give you a long sales pitch. Explore the details, compare the before and after, and get a feel for what Andrew and the crew put into a job.</p>'+
+ return {title:'Remodeling Projects, Before & After | Prescott’s Best Construction',
+ description:'Explore Prescott’s Best Construction bathroom, kitchen, room conversion and outdoor deck projects. Browse before-and-after comparisons and watch Andrew at work.',
+ body:'<header class="pbc-real-gallery-hero"><div><span class="kicker">PRESCOTT’S BEST · OUR PROJECTS</span>'+
+ '<h1>Beautiful spaces. Thoughtful transformations.</h1>'+
+ '<p>Explore the details, compare the before and after, and discover the care Andrew and the crew bring to each project.</p>'+
  '<div class="site-actions"><a class="site-button primary" href="#before-after">See the before & after</a><a class="site-button outline" href="#andrew-at-work">Watch Andrew work</a></div></div>'+
- '<div class="pbc-real-hero-image">'+img('deck-stone-fireplace','Real finished covered deck with stone fireplace and patio furniture')+'</div></header>'+
+ '<div class="pbc-real-hero-image">'+img('deck-stone-fireplace','Finished covered deck with stone fireplace and patio furniture')+'</div></header>'+
  '<section class="site-section pbc-real-gallery-section" id="before-after"><div class="section-heading"><span class="kicker">SEE THE DIFFERENCE</span>'+
- '<h2>Drag to see where it started.</h2><p>These are genuine before-and-after photos supplied from our project gallery. Move the handle on each image, or use the arrow keys when it is selected.</p></div>'+
+ '<h2>Drag to see where it started.</h2><p>Move the handle on each image, or use the arrow keys when it is selected.</p></div>'+
  '<div class="pbc-real-compare-grid">'+comparisons.map(compareCard).join('')+'</div></section>'+
  '<section class="site-section pbc-real-gallery-section" id="finished-work"><div class="section-heading"><span class="kicker">THE FINISHED DETAILS</span>'+
- '<h2>The little things are the whole point.</h2><p>Take a closer look at real kitchens, decks, outdoor gathering spaces and interior details. Tap a photo to enlarge it.</p></div>'+
+ '<h2>The little things are the whole point.</h2><p>Take a closer look at kitchens, decks, outdoor gathering spaces and interior details. Tap a photo to enlarge it.</p></div>'+
  '<div class="pbc-real-photo-grid">'+finished.map(photoCard).join('')+'</div></section>'+
  andrewReel(link)+
  '<section class="site-section pbc-real-gallery-next"><div><span class="kicker">WHAT WOULD YOU CHANGE AT HOME?</span><h2>Bring us your idea. We’ll bring the experience.</h2>'+
  '<p>Tell Andrew what is working, what is not, and what you want your space to become. The best place to start is a conversation.</p>'+
  '<div class="site-actions"><a class="site-button primary" href="'+link('/schedule')+'">Talk about my project</a>'+
  '<a class="site-button outline" href="tel:+19283500940">Call (928) 350-0940</a></div></div></section>'+
- '<dialog class="pbc-real-lightbox" data-pbc-lightbox aria-label="Expanded real project photograph"><button type="button" class="pbc-real-lightbox-close" data-pbc-close aria-label="Close enlarged photo">× Close</button><img alt="" loading="lazy"></dialog>'
+ '<dialog class="pbc-real-lightbox" data-pbc-lightbox aria-label="Expanded project photograph"><button type="button" class="pbc-real-lightbox-close" data-pbc-close aria-label="Close enlarged photo">× Close</button><img alt="" loading="lazy"></dialog>'
  };
 }
 export function realProjectVideoPage(link){
- return {title:'Watch Andrew’s Real Construction Work | Prescott’s Best',
+ return {title:'Watch Andrew’s Construction Work | Prescott’s Best',
  description:'Watch original footage of Andrew’s hands-on remodeling and carpentry work, with sound, on the Prescott’s Best Construction website.',
- kind:'blog',headline:'Watch Andrew at work — an honest look at the craft',published:'2026-11-21',modified:'2026-11-21',
+ kind:'blog',headline:'Watch Andrew at work — a closer look at the craft',published:'2026-11-21',modified:'2026-11-21',
  body:'<header class="site-pagehead"><span class="kicker">A LOOK INSIDE THE WORK</span><h1>There’s a reason the details matter.</h1>'+
  '<p class="lede">You can tell a lot about a builder by how they handle the parts of a job most people never see. Here’s Andrew doing the work.</p></header>'+
  andrewReel(link)+
- '<section class="site-section pbc-real-gallery-next"><h2>See how the work turns out.</h2><p>From useful room conversions to kitchens and outdoor spaces, real project photos say more than another slogan.</p>'+
+ '<section class="site-section pbc-real-gallery-next"><h2>See how the work turns out.</h2><p>Explore room conversions, kitchens and outdoor spaces in our project gallery.</p>'+
  '<a class="site-button primary" href="'+link('/projects/gallery')+'">See before & after photos</a></section>'
  };
 }

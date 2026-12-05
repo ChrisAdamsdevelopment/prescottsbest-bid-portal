@@ -24,14 +24,14 @@ const detailImageCards=[
 ];
 const gallery='<section class="site-section holiday-concept-gallery" aria-label="Holiday lighting inspiration references">'+
  '<div class="section-heading"><span class="kicker">DESIGN INSPIRATION</span><h2>See more ways to light up your home.</h2>'+
- '<p>Browse different lighting looks for your home. Gallery images are design concepts; we’ll tailor the layout, materials and installation plan to your property.</p></div>'+
+ '<p>Browse different lighting looks for your home. We’ll tailor the layout, materials and installation plan to your property.</p></div>'+
  '<div class="holiday-reference-grid">'+detailImageCards.map(item=>
   '<article class="holiday-reference-card holiday-reference-'+escapeHtml(item.id)+'"><h3>'+escapeHtml(item.label)+'</h3>'+conceptPicture(item.id)+'</article>').join('')+
  '</div></section>';
 
 const closeupGallery='<section class="site-section holiday-closeup-gallery" aria-labelledby="holiday-closeup-title">'+
  '<div class="section-heading"><span class="kicker">GET A CLOSER LOOK</span><h2 id="holiday-closeup-title">What different holiday lights look like on a house</h2>'+
- '<p>Compare six close-up lighting styles on sample homes: roofline bulbs, white icicles, entry garland, color accents and window outlines. These are design examples, not photographs of completed Prescott’s Best installations. Actual products, spacing, colors and mounting details are confirmed for your home.</p></div>'+
+ '<p>Compare six close-up lighting styles on sample homes: roofline bulbs, white icicles, entry garland, color accents and window outlines. Actual products, spacing, colors and mounting details are confirmed for your home.</p></div>'+
  '<div class="holiday-closeup-grid">'+holidayCloseups.map(item=>
   '<article class="holiday-closeup-card"><h3>'+escapeHtml(item.title)+'</h3>'+conceptPicture(item.id,'holiday-closeup-picture')+'</article>').join('')+
  '</div><p class="micro">Lighting style inspiration only. Outdoor-rated products, access and installation details are determined after a site review.</p></section>';
@@ -157,7 +157,7 @@ export function holidayPages(link){
    '<button type="button" id="holiday-contact" class="site-button primary holiday-request-quote">Request a quote with this design</button>'+
    '<p class="micro">Review your choices and enter contact details before sending anything. You can save the lighting package as an idea; your house photo itself stays on your device unless you explicitly share it.</p>'+
    '<div class="holiday-worksheet" id="holiday-worksheet" aria-live="polite"><h3>Your design summary</h3><p>Choose a package and add points to begin. Exact materials, power and ladder access require an on-site check.</p></div>'+
-   '<section class="holiday-photoreal" aria-labelledby="holiday-real-heading"><div class="holiday-feature-head"><span class="kicker">OPTIONAL · REAL PHOTO EDITING</span><h3 id="holiday-real-heading">See a realistic evening lighting design</h3></div>'+
+   '<section class="holiday-photoreal" aria-labelledby="holiday-real-heading"><div class="holiday-feature-head"><span class="kicker">OPTIONAL · PHOTO PREVIEW</span><h3 id="holiday-real-heading">See a realistic evening lighting design</h3></div>'+
    '<p>Our instant tool above draws lights over a photo. This optional AI feature uses your house photo to generate a more photorealistic concept with the chosen roofline, colors and accents. It may change small visual details and does not precisely follow manual light-run tracing; it is not an exact installation drawing.</p>'+
    '<label class="holiday-image-consent"><input type="checkbox" id="holiday-image-consent"/><span>I agree to send one resized image of my house and selected lighting options to Google Gemini to create this optional AI concept. The website does not save the photo. <a href="'+link('/privacy')+'">Privacy details</a>.</span></label>'+
    '<button type="button" id="holiday-realistic" class="site-button primary" disabled>Generate realistic lighting design</button>'+

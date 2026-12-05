@@ -56,7 +56,7 @@ test('precision casing proof remains a canonical project story linked to finish 
  const page=windowCasingCaseStudyPage(link);
  assert.match(page.title,/Precision Window Casing/);
  assert.match(page.body,/preassembled window casing/i);
- assert.match(page.body,/real process shots/i);
+ assert.match(page.body,/preparation and assembly process/i);
  assert.match(page.body,/href="\/remodeling-preview\/finish-carpentry"/);
  assert.match(page.body,/data-project-video="casings"/);
  const html=marketingPage('/remodeling-preview/projects/precision-window-casings');
@@ -81,7 +81,7 @@ test('Crystal Creek story distinguishes original progress footage and finished-w
  const projects=projectsIndexPage(link);
  assert.match(projects.body,/\/projects\/precision-window-casings/);
  assert.match(projects.body,/\/projects\/crystal-creek-accessible-remodel/);
- assert.match(projects.body,/Planning concepts are labeled separately/);
+ assert.match(projects.body,/Explore our project stories and workshop footage/);
  assert.doesNotMatch(projects.body,/href="https:\/\/www\.instagram\.com/);
 });
 

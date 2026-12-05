@@ -36,7 +36,7 @@ test('llms.txt prioritizes real local work, video and new owner installation kno
  }
  assert.match(body,/manufacturer/i);
  assert.match(body,/Native on-site project inquiry form/);
- assert.match(body,/Visual design examples are illustrative/);
+ assert.match(body,/Explore design ideas, project planning resources and our project gallery/);
  assert.match(headers['content-type'],/text\/plain/);
  assert.ok(body.indexOf('Actual completed projects')<body.indexOf('Holiday lighting design studio'),
     'real construction should be prioritized over seasonal concepts');
