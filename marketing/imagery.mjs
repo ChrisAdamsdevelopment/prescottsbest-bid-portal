@@ -2,13 +2,13 @@
 // Provenance: D:/PrescottsBestConstruction/ASSETS/APPROVED_WEBSITE_IMAGES/CONCEPT_IMAGE_PROVENANCE_2026-11-02.json
 const base='/site-assets/concepts/';
 const scenes={
- '/bathroom-remodeling':{slug:'bathroom-remodel',alt:'Concept rendering of a remodeled bathroom with pale vanity, framed mirror and glass walk-in shower'},
- '/kitchen-remodeling':{slug:'kitchen-remodel',alt:'Concept rendering of a warm white kitchen with stone island and Northern Arizona landscape visible through window'},
- '/shower-conversions':{slug:'shower-conversion',alt:'Concept rendering of a glass enclosed shower with warm stone-look tile and handheld fixture'},
- '/room-conversions':{slug:'room-conversion',alt:'Concept rendering of a converted garage used as a comfortable office and hobby workspace'},
- '/finish-carpentry':{slug:'finish-carpentry',alt:'Concept detail showing clean white-painted door casing, baseboard and warm wooden flooring'},
- '/custom-cabinetry':{slug:'custom-cabinetry',alt:'Design concept of a warm living room with custom wood built-in shelving, cabinetry and detailed trim beside a fireplace'},
- '/deck-building-outdoor-carpentry':{slug:'deck-outdoor',alt:'Design concept of a pine-country Northern Arizona home with wood deck, safe stair access and exterior carpentry details'}
+ '/bathroom-remodeling':{slug:'bathroom-remodel',alt:'Bathroom design with pale vanity, framed mirror and glass walk-in shower'},
+ '/kitchen-remodeling':{slug:'kitchen-remodel',alt:'White kitchen design with stone island and landscape views'},
+ '/shower-conversions':{slug:'shower-conversion',alt:'Walk-in shower design with glass enclosure, warm stone-look tile and handheld fixture'},
+ '/room-conversions':{slug:'room-conversion',alt:'Garage conversion design with office and hobby workspace'},
+ '/finish-carpentry':{slug:'finish-carpentry',alt:'White-painted door casing and baseboard beside warm wood flooring'},
+ '/custom-cabinetry':{slug:'custom-cabinetry',alt:'Living room design with wood built-in shelves, cabinetry and trim beside a fireplace'},
+ '/deck-building-outdoor-carpentry':{slug:'deck-outdoor',alt:'Wood deck design with stairs and exterior trim beside a home among pine trees'}
 };
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
 export function conceptCardImage(path){
@@ -27,7 +27,7 @@ export function conceptHero(){
 export const conceptPaths=Object.freeze(Object.keys(scenes));
 
 const editorial={
- 'consultation':{alt:'Illustrative scene: two fictional people discussing remodeling sketches and material samples at a kitchen table',caption:'Design illustration • Planning the details together'},
+ 'consultation':{alt:'Remodeling planning illustration with two people reviewing sketches and material samples at a kitchen table',caption:'Design illustration • Planning the details together'},
  'local-home':{alt:'Generic design illustration of a modest high-desert home with trees, granite boulders and a warm sunset',caption:'Regional home design inspiration • Prescott-area style'}
 };
 export function conceptEditorialImage(slug){

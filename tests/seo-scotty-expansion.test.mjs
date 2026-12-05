@@ -16,7 +16,9 @@ test('expanded homeowner guides have unique canonical public paths and meaningfu
   assert.match(page,/<h1>[^<]+<\/h1>/,a.slug);
   assert.match(page,/<link rel="canonical" href="https:\/\/prescottsbestremodeling\.com\/blog\//,a.slug);
   assert.match(page,/"@type":"BlogPosting"/,a.slug);
-  assert.match(page,/Related local service:/,a.slug);
+  assert.match(page,/class="site-cta article-next"/,a.slug);
+  assert.match(page,/class="article-craftsmanship"/,a.slug);
+  assert.match(page,/Get a free on-site estimate/,a.slug);
   assert.ok(!page.includes('remodeling-preview/blog/'+a.slug),a.slug+' public canonical paths');
  }
 });

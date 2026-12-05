@@ -87,7 +87,7 @@ if(lead){
   const qs=new URLSearchParams(location.search);
   if(qs.get('preview')==='1'&&previewBox)previewBox.checked=true;
   const requestedProject=qs.get('project');
-  if(requestedProject&&qs.get('preview')==='1'){
+  if(requestedProject){
    const select=lead.querySelector('#lead-project');
    if(select&&[...select.options].some(o=>o.value===requestedProject))select.value=requestedProject;
   }

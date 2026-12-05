@@ -170,7 +170,7 @@ test('senior-friendly preview, deterministic budget and company lead routing',as
   assert.match(customPrivate.body,/Private Proposal/);
   const blog=await hostCall('/blog','prescottsbestconstruction.com');
   assert.equal(blog.status,200);
-  assert.match(blog.body,/Know more before you remodel/);
+  assert.match(blog.body,/Remodeling guides for Prescott-area homeowners/);
   const article=await hostCall('/blog/compare-fixed-price-and-cost-plus','prescottsbestconstruction.com');
   assert.equal(article.status,200);
   assert.match(article.body,/BlogPosting/);
