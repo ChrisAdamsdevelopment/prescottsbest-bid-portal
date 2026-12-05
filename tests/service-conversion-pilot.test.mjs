@@ -13,11 +13,11 @@ test('priority service pages lead with estimate and customer decision support',(
   assert.equal(decodeURIComponent(estimate[1]),expected,path);
   const start=html.indexOf('class="site-section service-conversion"');
   const section=html.slice(start,html.indexOf('</section>',start));
-  assert.match(section,/What happens when you reach out/);
+  assert.match(section,/How to get started/);
   assert.match(section,/Read our Google reviews/);
   assert.match(section,/Get a free on-site estimate/);
   assert.match(section,/href="(?:\/remodeling-preview)?\/process"/);
-  assert.ok(html.indexOf('What could change in your home?')>start);
+  assert.ok(html.indexOf('service-conversion-heading')>start);
   for(const m of section.matchAll(/href="([^"]+)"/g)){
    if(m[1].startsWith('/')) assert.ok(sitemapPaths().includes(m[1].startsWith('/remodeling-preview')?m[1].split('?')[0]:'/remodeling-preview'+m[1].split('?')[0]),m[1]);
   }

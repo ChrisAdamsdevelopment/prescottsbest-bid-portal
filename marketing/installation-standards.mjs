@@ -5,9 +5,9 @@ const photo='/site-assets/real-gallery/deck-stone-fireplace.webp';
 export function installationHomeSection(link){
  return '<section class="pbc-quality-proof site-section" aria-labelledby="pbc-quality-home-heading">'+
  '<div class="pbc-quality-copy"><span class="kicker">THE DETAILS THAT PROTECT YOUR INVESTMENT</span>'+
- '<h2 id="pbc-quality-home-heading">The part you don’t see can matter the most.</h2>'+
- '<p>A good-looking finish is only half the job. The framing beneath a window, the waterproofing behind a shower, and the preparation under a deck coating all have to work together.</p>'+
- '<p>Some products come with substantial manufacturer warranties. But those warranties have installation requirements: the right materials, the right conditions, and the right sequence. We pay attention to those details because what happens before the finish goes on matters just as much as the finished look.</p>'+
+ '<h2 id="pbc-quality-home-heading">Built to hold up over time</h2>'+
+ '<p>Shower pans, window flashing and deck coatings need the right preparation before the finish goes on.</p>'+
+ '<p>On a recent deck, Andrew checked the coating manufacturer’s requirements for surface preparation, temperature and curing.</p>'+
  '<a class="site-button outline" href="'+link('/process')+'#installation-details">See how we handle the details</a></div>'+
  '<div class="pbc-quality-visual"><img src="'+photo+'" loading="lazy" decoding="async" width="1200" height="900" alt="Finished covered outdoor living space with timber ceiling and stone fireplace"></div></section>';
 }
@@ -21,12 +21,12 @@ export function installationProcessSection(link){
  '<article><h3>Windows: the opening matters</h3><p>A long product warranty cannot fix bad framing or water that gets behind the installation. We’ve seen how a leaking window can leave a homeowner caught between the product maker and the installer. Correct openings, flashing, drainage and sealing are details worth getting right from the start.</p></article>'+
  '<article><h3>Showers: what is behind the tile?</h3><p>The tile is the part everyone sees. The pan, corners, seams, drain and waterproofing system do the quiet work. We look at how those pieces fit together and follow the approved installation method for the materials being used.</p></article></div>'+
  '<p class="pbc-quality-note">Every product has its own written terms. We can talk through the installation instructions, product documentation and what information you should keep for any manufacturer warranty that applies to your project.</p>'+
- '<a class="site-button outline" href="'+link('/projects/gallery')+'">See real finished work</a></section>';
+ '<a class="site-button outline" href="'+link('/projects/gallery')+'">See finished projects</a></section>';
 }
 const proofByService={
  '/deck-building-outdoor-carpentry':{
   label:'DECK BUILDING & SURFACE SYSTEMS',
-  title:'A deck coating is only as good as the work beneath it.',
+  title:'Preparing a deck for its finish',
   body:'On a recent deck, the surface coating came with a precise installation process. Preparation, approved layers, temperature and curing all mattered. We follow the instructions for the actual product instead of treating every coating like it goes on the same way.',
   close:'When a manufacturer offers a warranty on a surface system, the installation details can decide whether that coverage applies. Those are the details we take seriously.'
  },
@@ -38,13 +38,13 @@ const proofByService={
  },
  '/bathroom-remodeling':{
   label:'WATERPROOFING THAT WORKS AS A SYSTEM',
-  title:'Behind the tile is where the important work happens.',
+  title:'Shower waterproofing and drainage',
   body:'A beautiful shower still needs a properly prepared base, the right drain connection, compatible waterproofing and careful treatment of every corner and penetration. Mixing products or skipping installation steps can create problems no amount of attractive tile can hide.',
   close:'We check the requirements for the waterproofing and finish systems being installed, including any conditions that affect their manufacturer coverage.'
  },
  '/shower-conversions':{
   label:'SHOWER SYSTEM INSTALLATION',
-  title:'The shower you see depends on the one you don’t.',
+  title:'Start with the shower pan and drain',
   body:'A shower conversion comes together in layers: the base, drainage, waterproofing, walls and finished surfaces. Manufacturer instructions can specify compatible materials, seam details, approved application and cure times.',
   close:'Getting those hidden details right helps protect the investment in the finished shower and any applicable product warranty.'
  },

@@ -97,7 +97,7 @@ test('senior-friendly preview, deterministic budget and company lead routing',as
   }
   const about=await call('/remodeling-preview/about');
   assert.equal(about.status,200);
-  assert.match(about.body,/local-home-detail.webp/);
+  assert.match(about.body,/andrew-craftsmanship-poster.webp/);
   assert.doesNotMatch(about.body,/<figcaption>Regional home design inspiration/);
   const contactPage=await call('/remodeling-preview/schedule');
   assert.equal(contactPage.status,200);
@@ -106,10 +106,10 @@ test('senior-friendly preview, deterministic budget and company lead routing',as
   const process=await call('/remodeling-preview/process');
   assert.equal(process.status,200);
   assert.match(process.body,/STEP 01/);
-  assert.match(process.body,/STEP 05/);
-  assert.match(process.body,/cost-plus proposal/);
+  assert.match(process.body,/STEP 04/);
+  assert.match(process.body,/cost-plus pricing/);
   assert.match(process.body,/consultation-measurements.webp/);
-  assert.match(process.body,/We build to the product, not just the picture/);
+  assert.match(process.body,/Get the installation details right/);
   const pricePage=await call('/remodeling-preview/estimate');
   assert.equal(pricePage.status,200);
   assert.match(pricePage.body,/Useful starting numbers/i);
@@ -150,11 +150,11 @@ test('senior-friendly preview, deterministic budget and company lead routing',as
   const custom=await hostCall('/','prescottsbestconstruction.com');
   const customHtml=custom.body;
   assert.equal(custom.status,200);
-  assert.match(customHtml,/Bathroom and kitchen remodeling, built around your home/);
+  assert.match(customHtml,/Kitchen and bathroom remodeling in Prescott & Prescott Valley/);
   for(const host of ['prescottsbestconstruction.com','www.prescottsbestconstruction.com']){
    const newDomainHome=await hostCall('/',host);
    assert.equal(newDomainHome.status,200,host);
-   assert.match(newDomainHome.body,/Bathroom and kitchen remodeling, built around your home/,host);
+   assert.match(newDomainHome.body,/Kitchen and bathroom remodeling in Prescott & Prescott Valley/,host);
    assert.match(newDomainHome.body,/href=\"\/estimate\"/,host);
    assert.doesNotMatch(newDomainHome.body,/Private Proposal/,host);
   }

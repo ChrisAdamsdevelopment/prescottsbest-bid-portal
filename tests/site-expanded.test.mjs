@@ -18,7 +18,7 @@ test('homeowner routes have complete pages, real owner scope and safe drafts',()
  const home=marketingPage('/remodeling-preview');
  assert.match(home,/Tell us about your project/);
  assert.match(home,/mobile-actions/);
- assert.match(marketingPage('/remodeling-preview/concierge'),/minimum job size/i);
+ assert.match(marketingPage('/remodeling-preview/concierge'),/schedule allows/i);
  assert.match(marketingPage('/remodeling-preview/privacy'),/applicable business recordkeeping/i);
  assert.match(marketingPage('/remodeling-preview/projects'),/Read the project story/i);
  assert.match(marketingPage('/remodeling-preview/projects'),/FEATURED PROJECT · CRYSTAL CREEK/);

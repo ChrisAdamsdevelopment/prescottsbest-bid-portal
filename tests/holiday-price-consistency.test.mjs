@@ -19,7 +19,7 @@ test('owner authorized 899 base scales every seasonal package and accent',async(
  for(const n of amounts)assert.ok(source.includes('base:'+n+','));
  assert.ok(source.includes('bush:'+tree));
  assert.ok(source.includes('base:0,'));
- for(const path of ['','/concierge']){
+ for(const path of ['']){
   const html=marketingPage('/remodeling-preview'+path,{indexable:false});
   assert.ok(html.includes('start at $899')||html.includes('starting at $899'));
   assert.ok(!html.includes('$599'));

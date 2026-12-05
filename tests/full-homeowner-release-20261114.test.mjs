@@ -63,8 +63,8 @@ test('seven service pages include practical detail topics with accessible disclo
   assert.match(html,/HOW TO PLAN IT WELL/);
   assert.equal((html.match(/<details class="service-depth-item"/g)||[]).length,4,path);
   assert.match(html,/<summary>/);
-  assert.match(html,/What could change in your home/);
-  assert.match(html,/href="\/remodeling-preview\/schedule"/);
+  assert.match(html,/class="site-section service-conversion"/);
+  assert.match(html,/href="\/remodeling-preview\/schedule(?:\?project=[^"]+)?"/);
  }
  const shower=render('/shower-conversions');
  assert.match(shower,/shower-blocking-1440\.webp/);

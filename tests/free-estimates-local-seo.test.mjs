@@ -8,10 +8,10 @@ test('free on-site estimates are clear on homepage and consultation page',()=>{
  const home=page('/');
  const contact=page('/schedule');
  assert.match(home,/Get a free on-site estimate/);
- assert.match(home,/Free on-site estimates include visiting your property/);
+ assert.match(home,/We measure your home/);
  assert.match(home,/FREE ON-SITE ESTIMATES/);
  assert.match(contact,/<h1>Request your free on-site estimate\.<\/h1>/);
- assert.match(contact,/consultation and estimate are free, with no obligation/);
+ assert.match(contact,/no obligation to hire us/);
  assert.match(contact,/id="inquiry-form"/);
  assert.match(contact,/Send my project request/);
  assert.match(contact,/tel:\+19283500940/);
@@ -26,7 +26,7 @@ test('service pages and process carry the verified free estimate promise without
   assert.match(html,/rel="canonical"/);
  }
  const process=page('/process');
- assert.match(process,/Your on-site estimate is free/);
- assert.match(process,/During your free on-site visit/);
+ assert.match(process,/The visit and estimate are free/);
+ assert.match(process,/Andrew visits your home/);
  assert.doesNotMatch(process,/lifetime workmanship warranty/i);
 });

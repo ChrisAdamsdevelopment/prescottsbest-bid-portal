@@ -10,19 +10,19 @@ const content={
   proofUrl:'/projects/crystal-creek-accessible-remodel',proofLabel:'See the Crystal Creek shower project'
  },
  '/bathroom-remodeling':{
-  heading:'What would you like to change about your bathroom?',
+  heading:'Plan your bathroom remodel',
   questions:['Is stepping into the tub or shower becoming difficult?','Do you need more storage or a better layout?','Are worn tile, fixtures or surfaces ready for an update?'],
-  solution:'Let’s make your bathroom work better for you.',
+  solution:'Bathroom remodeling options',
   options:[['Walk-in showers and tub conversions','Explore easier entry, seating, tile and fixtures with a layout suited to your home.','/shower-conversions'],['Accessible bathroom improvements','Plan for comfortable movement, reachable storage and support where you need it.','/accessible-aging-in-place-remodeling'],['Full bathroom remodeling','Bring your vanity, storage, lighting and finishes together in a plan that fits your space.','/estimate']],
-  proof:'At Crystal Creek, floor framing was reworked to create a flush shower entry. Floor height, drainage and waterproofing need to be considered together before tile is laid. The result helped the homeowners stay in the home they loved.',
+  proof:'At Crystal Creek, Andrew reworked the floor framing so the shower entry could sit flush with the bathroom floor. The homeowners could stay in the home they loved.',
   proofUrl:'/projects/crystal-creek-accessible-remodel',proofLabel:'Explore the Crystal Creek bathroom project'
  },
  '/kitchen-remodeling':{
-  heading:'What would make your kitchen easier to live with?',
+  heading:'What would you change in your kitchen?',
   questions:['Do you run out of room for cookware or everyday storage?','Does the layout make cooking or gathering awkward?','Are the cabinets, counters or lighting ready for a change?'],
-  solution:'A kitchen planned around your everyday life.',
+  solution:'Cabinets, counters and layout',
   options:[['Cabinetry and storage','Plan cabinets, drawers, built-ins and hardware around what you actually use.','/custom-cabinetry'],['Surfaces and finishes','Compare countertop, backsplash and flooring choices with the rest of the room in mind.','/visual-design-preview'],['Layout and budget','Explore what changes if you keep the layout or plan a more substantial renovation.','/estimate']],
-  proof:'Cabinets, counters and appliances need to fit together before the finish is chosen. Andrew’s cherry-wood casing project shows his approach to closely fitted joints: assemble, clamp and sand the corners on the bench before installation.',
+  proof:'Andrew measures cabinet and appliance openings before materials are ordered. On a cherry trim project, he glued and clamped the corners on his bench and sanded them flush before installation.',
   proofUrl:'/projects/precision-window-casings',proofLabel:'See Andrew’s approach to finish details'
  }
 };
@@ -34,10 +34,10 @@ export function serviceConversionSection(path,link,reviewUrl){
  const c=content[path];if(!c)return '';
  // Existing quote and review paths remain the single sources of truth.
  return '<section class="site-section service-conversion" aria-labelledby="service-conversion-heading">'+
- '<div class="section-heading"><span class="kicker">BUILT AROUND YOUR HOME</span><h2 id="service-conversion-heading">'+esc(c.heading)+'</h2></div>'+
+ '<div class="section-heading"><h2 id="service-conversion-heading">'+esc(c.heading)+'</h2></div>'+
  '<ul>'+c.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>'+
  '<h2>'+esc(c.solution)+'</h2><div class="site-card-grid">'+c.options.map(([h,p,url])=>'<article class="site-card"><div class="site-card-body"><h3>'+esc(h)+'</h3><p>'+esc(p)+'</p><a href="'+link(url)+'">'+esc(({ '/estimate':'Explore budget ranges','/shower-conversions':'Explore shower conversions','/accessible-aging-in-place-remodeling':'Explore accessible remodeling','/bathroom-remodeling':'Explore bathroom remodeling','/custom-cabinetry':'Explore custom cabinetry','/visual-design-preview':'Explore design ideas'})[url]||h)+' <span aria-hidden="true">→</span></a></div></article>').join('')+'</div>'+
- '<div class="site-callout"><h3>Meet the craftsmanship behind your project</h3><p>'+esc(c.proof)+'</p><p><a href="'+link(c.proofUrl)+'">'+esc(c.proofLabel)+'</a> · <a href="'+esc(reviewUrl)+'" target="_blank" rel="noopener noreferrer">Read our Google reviews</a></p></div>'+
- '<h2>What happens when you reach out?</h2><ol><li>Tell Andrew what you want to change.</li><li>Arrange a free on-site visit to review the space and your priorities.</li><li>Review the scope, material choices and written proposal before deciding.</li><li>When the project is finished, walk through the work together.</li></ol>'+
+ '<div class="site-callout"><h3>A look at Andrew’s work</h3><p>'+esc(c.proof)+'</p><p><a href="'+link(c.proofUrl)+'">'+esc(c.proofLabel)+'</a> · <a href="'+esc(reviewUrl)+'" target="_blank" rel="noopener noreferrer">Read our Google reviews</a></p></div>'+
+ '<h2>How to get started</h2><ol><li>Tell Andrew what you want to change.</li><li>Andrew measures the space during a free visit.</li><li>Review the materials and written estimate.</li></ol>'+
  '<div class="site-actions"><a class="site-button primary" href="'+link(serviceEstimatePath(path))+'">Get a free on-site estimate</a><a class="text-link" href="'+link('/process')+'">See our remodeling process</a></div></section>';
 }

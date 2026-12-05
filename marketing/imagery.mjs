@@ -6,7 +6,7 @@ const scenes={
  '/kitchen-remodeling':{slug:'kitchen-remodel',alt:'White kitchen design concept with stone island and landscape views'},
  '/shower-conversions':{slug:'shower-conversion',alt:'Walk-in shower design concept with glass enclosure, warm stone-look tile and handheld fixture'},
  '/room-conversions':{slug:'room-conversion',alt:'Garage conversion design concept with office and hobby workspace'},
- '/finish-carpentry':{slug:'finish-carpentry',alt:'Finish carpentry design detail with white-painted door casing and baseboard beside warm wood flooring'},
+ '/finish-carpentry':{slug:'finish-carpentry',alt:'Finish carpentry design concept with white-painted door casing and baseboard beside warm wood flooring'},
  '/custom-cabinetry':{slug:'custom-cabinetry',alt:'Living room design concept with wood built-in shelves, cabinetry and trim beside a fireplace'},
  '/deck-building-outdoor-carpentry':{slug:'deck-outdoor',alt:'Wood deck design concept with stairs and exterior trim beside a home among pine trees'}
 };
