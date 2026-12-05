@@ -28,7 +28,7 @@
     const option=axis.options.find(x=>x.value===choices[axis.id]);
     return axis.title+': '+(option?.label||choices[axis.id]);
    });
-   return 'Prescott\'s Best Construction — '+root.querySelector('h2')?.textContent+'\n'+details.join('\n')+'\n'+v.caption+'\nDesign inspiration only; confirm materials and scope on site.\nhttps://prescottsbestremodeling.com'+location.pathname;
+   return 'Prescott\'s Best Construction — '+root.querySelector('h2')?.textContent+'\n'+details.join('\n')+'\n'+v.caption+'\nDesign inspiration only; confirm materials and scope on site.\nhttps://prescottsbestconstruction.com'+location.pathname;
   };
   const syncTag=()=>{
    if(!tag)return;
