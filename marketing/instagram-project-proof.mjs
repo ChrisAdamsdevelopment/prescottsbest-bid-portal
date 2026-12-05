@@ -45,7 +45,7 @@ function realPhotoGallery(heading,description,originalUrl){
     '<div class="real-gallery-controls"><button class="site-button outline" type="button" data-gallery-prev aria-label="Previous project photograph">Previous</button>'+
     '<output data-gallery-status aria-live="polite">Photo 1 of '+photoDetails.length+'</output>'+
     '<button class="site-button outline" type="button" data-gallery-next aria-label="Next project photograph">Next</button></div>'+
-    '<p class="micro real-gallery-hint">Swipe left or right through the photos on your phone, or use Previous and Next. These are real company project photos, not renderings.</p>'+
+    '<p class="micro real-gallery-hint">Swipe left or right through the photos on your phone, or use Previous and Next.</p>'+
     '<div class="real-gallery-track" tabindex="0" role="region" aria-label="Twenty original Crystal Creek bathroom and closet project photos">'+images+'</div>'+
     '</div>'+
     '<details class="real-media-source"><summary>Original Instagram source (optional)</summary>'+
@@ -81,7 +81,7 @@ export function windowCasingCaseStudyPage(link){
     kind:'blog',headline:'Precision Window Casing and Finish Carpentry — Prescott’s Best Construction',
     published:'2026-11-18',modified:'2026-11-18',
     body:
-      '<header class="site-pagehead new-pagehead"><span class="kicker">REAL CRAFTSMANSHIP · FINISH CARPENTRY</span>'+
+      '<header class="site-pagehead new-pagehead"><span class="kicker">CRAFTSMANSHIP · FINISH CARPENTRY</span>'+
       '<h1>Precision starts before the trim reaches the wall.</h1>'+
       '<p class="lede">Measured, cut and preassembled window casing is one example of the hands-on preparation behind a clean finished interior.</p></header>'+
       '<article class="site-section site-article new-article">'+
@@ -89,7 +89,7 @@ export function windowCasingCaseStudyPage(link){
       '<p>Good finish carpentry is about more than a piece of trim that looks right from across the room. Window and door casings bring together measurements, repeatable cuts, carefully joined corners, material preparation and consistency with the surrounding walls.</p>'+
       '<p>In this original workshop reel, Andrew lays out and prepares casing components before they are installed. You can see pieces measured and assembled ahead of time rather than treating every joint as an improvisation at the wall. The goal is a coordinated assembly with consistent reveals and neatly aligned transitions.</p>'+
       '<h2>See the actual preparation.</h2>'+
-      '<p>These are real process shots shared by the company—not AI-generated design concepts or stock photography. The clip documents preparation and assembly; the exact installation method, wood species and finishes depend on the job.</p>'+
+      '<p>Follow the preparation and assembly process, from precise measurements to carefully fitted joints. The exact installation method, wood species and finishes depend on the job.</p>'+
       '<div class="real-proof-grid">'+instagramProjectMedia('casings','Preassembled casing and joined corners','See how trim parts are laid out, cut and joined on the work surface ahead of installation.')+'</div>'+
       '<h2>Why it matters in your home.</h2>'+
       '<p>Thoughtful preparation can help control fit, appearance and handling during installation. On an existing house, wall conditions and openings still need to be checked on site, and no two rooms are exactly alike.</p>'+

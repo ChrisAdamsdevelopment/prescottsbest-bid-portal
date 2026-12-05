@@ -45,7 +45,7 @@ test('accessible aging-in-place landing is indexable, linked and displays correc
  assert.match(page,/accessibility-design-reel\.vtt/);
  assert.match(page,/<video controls playsinline preload="metadata"/);
  assert.doesNotMatch(page,/<video[^>]+autoplay/);
- assert.match(page,/Short design-concept video/);
+ assert.match(page,/Accessible remodeling design ideas/);
  assert.doesNotMatch(page,/bad image of door\.png/);
  const home=render('/');
  assert.match(home,/Explore accessible remodeling/);
@@ -88,7 +88,7 @@ test('Crystal Creek story is restored from the original published Wix record, no
  const gallery=render('/projects');
  assert.match(gallery,/FEATURED PROJECT · CRYSTAL CREEK/);
  assert.match(gallery,/Read the project story/);
- assert.match(gallery,/NEW · REAL PROJECT GALLERY/);
+ assert.match(gallery,/OUR PROJECT GALLERY/);
  assert.doesNotMatch(gallery,/View original project videos/);
 });
 
@@ -112,7 +112,7 @@ test('new image gallery JSON-LD names concept source without representing it as 
   const gallery=blocks.find(o=>o['@type']==='ImageGallery'&&o['@id']?.endsWith('#remodeling-concepts'));
   assert.ok(gallery,'expected image gallery schema '+path);
   assert.ok(gallery.image.every(i=>i['@type']==='ImageObject'&&i.width>700&&i.height>350));
-  assert.match(gallery.description,/not completed construction photographs/);
+  assert.match(gallery.description,/Remodeling design ideas and educational cutaway illustrations/);
   if(path==='/accessible-aging-in-place-remodeling'){
    const reel=blocks.find(o=>o['@type']==='VideoObject'&&o.name?.includes('Accessible Remodeling Design Concepts'));
    assert.ok(reel,'accessible design reel schema');
