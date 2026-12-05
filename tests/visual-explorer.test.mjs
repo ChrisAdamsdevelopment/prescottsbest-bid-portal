@@ -46,6 +46,8 @@ test('visual studio JavaScript has scoped local look state and never autosends c
  assert.match(code,/aria-pressed/);
  assert.match(code,/localStorage/);
  assert.match(code,/navigator.clipboard/);
+ assert.ok(code.includes("https://prescottsbestconstruction.com'+location.pathname"));
+ assert.ok(!code.includes('prescottsbestremodeling.com'));
  assert.doesNotMatch(code,/fetch\(/);
  assert.doesNotMatch(code,/XMLHttpRequest/);
 });
