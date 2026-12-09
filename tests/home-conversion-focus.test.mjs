@@ -13,7 +13,9 @@ test('home prioritizes services and estimates without educational content blocks
  assert.doesNotMatch(main,/workbench-board/);
  for(const path of ['/blog','/guides/prescott-remodeling-permits','/wildfire-home-readiness','/storm-flood-damage-prescott']){
   assert.ok(sitemapPaths().includes('/remodeling-preview'+path),path);
-  assert.ok(marketingPage('/remodeling-preview'+path,env),path);
+  const route=marketingPage('/remodeling-preview'+path,env);
+  assert.ok(route.includes('<link rel="canonical" href="https://prescottsbestconstruction.com'+path+'">'),path);
+  assert.doesNotMatch(route,/id="home-hero-heading"/,path);
  }
  assert.match(html,/Knowledge Center/);
 });
