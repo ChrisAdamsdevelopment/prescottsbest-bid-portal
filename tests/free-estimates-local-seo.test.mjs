@@ -9,7 +9,7 @@ test('free on-site estimates are clear on homepage and consultation page',()=>{
  const contact=page('/schedule');
  assert.match(home,/Get a free on-site estimate/);
  assert.match(home,/We measure your home/);
- assert.match(home,/FREE ON-SITE ESTIMATES/);
+ assert.match(home,/href="(?:\/remodeling-preview)?\/schedule"[^>]*>Get a free on-site estimate/);
  assert.match(contact,/<h1>Request your free on-site estimate\.<\/h1>/);
  assert.match(contact,/no obligation to hire us/);
  assert.match(contact,/id="inquiry-form"/);

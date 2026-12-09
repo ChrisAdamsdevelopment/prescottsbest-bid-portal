@@ -6,7 +6,7 @@ const env={indexable:true,origin:'https://prescottsbestremodeling.com',cleanPath
 test('four-step customer process with specific material and installation details',()=>{
  const homepage=marketingPage('/remodeling-preview/',env);
  assert.match(homepage,/See our full remodeling process/);
- assert.match(homepage,/process-home-teaser/);
+ assert.match(homepage,/home-focus-planning/);
  const html=marketingPage('/remodeling-preview/process',env);
  assert.match(html,/STEP 01/);
  assert.match(html,/STEP 04/);

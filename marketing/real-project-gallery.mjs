@@ -48,9 +48,8 @@ export function andrewReel(link,compact=false){
  '<div class="pbc-reel-copy"><span class="kicker">THE HANDS BEHIND THE WORK</span>'+
  '<h2>Watch Andrew at work.</h2>'+
  '<p>It is the measuring, the fit, the little adjustments, and the extra look before a piece goes into place. See how Andrew approaches the job.</p>'+
- '<p>Watch Andrew’s craftsmanship in action.</p>'+
- '<div class="site-actions"><a class="site-button primary" href="'+link('/projects/gallery')+'">Explore the finished projects</a>'+
- '<a class="site-button outline" href="'+link('/schedule')+'">Talk about your project</a></div></div>'+
+
+ (compact?'':'<div class="site-actions"><a class="site-button primary" href="'+link('/projects/gallery')+'">Explore the finished projects</a><a class="site-button outline" href="'+link('/schedule')+'">Talk about your project</a></div>')+'</div>'+
  '<figure class="pbc-reel-player"><video controls playsinline preload="none" poster="'+dir+'andrew-craftsmanship-poster.webp" width="638" height="360" aria-label="Andrew at work, original Prescott\'s Best Construction reel with sound">'+
  '<source src="'+dir+'andrew-craftsmanship-with-sound.mp4" type="video/mp4">Your browser cannot play this video.</video>'+
  '<figcaption>Original Prescott’s Best Construction reel · Sound available · Plays here, without leaving the site</figcaption></figure></section>';

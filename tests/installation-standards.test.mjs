@@ -5,13 +5,10 @@ const page=(path)=>marketingPage('/remodeling-preview'+(path==='/'?'':path),{
  indexable:true,origin:'https://prescottsbestconstruction.com',cleanPaths:true
 });
 
-test('home explains installation-specific warranty eligibility without selling a new blanket warranty',()=>{
+test('home links to process and leaves detailed installation education on the process page',()=>{
  const html=page('/');
- assert.match(html,/Built to hold up over time/);
- assert.match(html,/coating manufacturer/);
- assert.match(html,/surface preparation, temperature and curing/);
- assert.match(html,/id="pbc-quality-home-heading"/);
- assert.match(html,/href="\/remodeling-preview\/process#installation-details"/);
+ assert.match(html,/See our full remodeling process/);
+ assert.doesNotMatch(html,/id="pbc-quality-home-heading"/);
  assert.doesNotMatch(html,/we guarantee your warranty|lifetime workmanship warranty|free guaranteed warranty/i);
 });
 
