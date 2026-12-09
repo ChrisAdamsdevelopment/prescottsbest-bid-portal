@@ -17,7 +17,7 @@ test('high-trust homepage prioritizes direct inquiry and authentic evidence',()=
  const home=page('/');
  assert.match(home,/4\.8\/5 on Google · 17 reviews/);
  assert.match(home,/Verify license/);
- assert.match(home,/Explore the Crystal Creek remodel/);
+ assert.match(home,/href="(?:\/remodeling-preview)?\/projects\/crystal-creek-accessible-remodel"[^>]*>flush-entry shower/);
  assert.match(home,/href="\/remodeling-preview\/schedule"/);
  assert.ok(home.indexOf('home-trust-proof')<home.indexOf('id="services"'));
  assert.ok(home.indexOf('id="services"')<home.indexOf('ALSO AVAILABLE · SEASONAL'));

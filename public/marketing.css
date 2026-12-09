@@ -1836,3 +1836,9 @@
 @media(max-width:480px){.footer-grid{gap:24px 18px}.footer-grid>div:first-child,.footer-grid>div:last-child{grid-column:1/-1}.footer-grid a{font-size:15px}.site-header .mobile-menu nav{min-width:240px;max-width:calc(100vw - 28px);width:300px;right:0}.service-design-options{padding:0 14px}}
 
 .inquiry-form .inspiration-form-summary:has([data-inspiration-empty]:not([hidden])){padding:12px 14px}.inquiry-form .inspiration-form-summary:has([data-inspiration-empty]:not([hidden])) [data-inspiration-status]{display:none}.inquiry-form .inspiration-form-summary:has([data-inspiration-empty]:not([hidden])) .micro{display:none}.inquiry-form .inspiration-form-summary .inspiration-items:empty{display:none}
+
+/* Homepage conversion focus; educational pages retain their own routes. */
+.home-trust-proof.home-focus-proof{display:block;padding-block:28px}.home-focus-proof h2{margin-top:0}.home-focus-proof p{max-width:75ch}.home-extra-services{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}.home-extra-services a,.home-focus-links a,.home-focus-area a{font-weight:650;text-underline-offset:3px}.home-focus-planning{padding-block:35px}.home-focus-planning h2,.home-focus-area h2{margin-top:0}.home-focus-area{padding-block:24px;text-align:center}.home-focus-area p{margin-bottom:0}.home-focus-seasonal{padding-block:26px}
+@media(max-width:600px){.home-extra-services{flex-direction:column;gap:12px}.home-focus-links{line-height:1.9}.home-focus-area p{line-height:1.9}}
+
+.home-focus-proof p{margin:0;line-height:1.6}.home-focus-proof{padding-block:16px!important}

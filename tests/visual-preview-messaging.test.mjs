@@ -18,7 +18,7 @@ test('See it before we build it hub is a genuine indexable route with practical 
  assert.match(html,/Personalized previews are available for suitable projects/);
  assert.match(html,/not automatically included with every estimate/);
  assert.ok(sitemapPaths().includes('/remodeling-preview/visual-design-preview'));
- assert.match(page('/'),/See it before we build it\./);
+ assert.match(page('/'),/href="(?:\/remodeling-preview)?\/visual-design-preview">Explore design ideas/);
 });
 test('all seven service pages carry visual-preview request with category',()=>{
  const projects=[
