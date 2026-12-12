@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {budget} from './budget.mjs';
-import {recordAnalytics,analyticsSummary} from './analytics.mjs';
+import {analyticsSummary} from './analytics.mjs';
 import {prepareLeadPhotos,saveLeadPhotos,readLeadPhoto,photoUploadReady} from './lead-images.mjs';
 import {sendLeadEmail,emailConfigured,leadNotificationRecipients} from './email.mjs';
 import {validateInspirationSelections} from './inspiration-selections.mjs';
@@ -10,12 +10,8 @@ const clean=(s,n)=>typeof s==='string'&&s.length<=n?s.trim():null;
 export async function publicApi(req,res,path,utils){
  const {input,read,change,reply,bad}=utils;
  if(req.method==='GET'&&path==='/api/public/site-status')return reply(res,200,{inquiryEnabled:process.env.LEAD_FORM_ENABLED==='true',notificationConfigured:emailConfigured(),appointments:'consultation_request',budget:'planning_estimate',photoUploadEnabled:photoUploadReady()});
- if(req.method==='POST'&&path==='/api/public/analytics'){
-  if(req.headers['sec-gpc']==='1'||req.headers.dnt==='1')return reply(res,202,{accepted:0});
-  const body=await input(req,12000);
-  const result=await recordAnalytics(body);
-  return reply(res,202,result);
- }
+ // Retired collector: cached clients must not create new tracking records.
+ if(req.method==='POST'&&path==='/api/public/analytics')return reply(res,410,{accepted:0,retired:true});
  if(req.method==='GET'&&path==='/api/admin/analytics'){
   utils.admin(req);
   const u=new URL(req.url,'http://localhost');

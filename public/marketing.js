@@ -46,21 +46,13 @@ if(element){
    });
    tools.append(printable,copy);
    target.replaceChildren(head,modes,expl,warning,tools,next);
-   window.pbcAnalytics?.track('budget_complete');
+
   }catch(err){status.textContent='The budget range did not load this time. Please try again, or call (928) 350-0940 and we can talk through your project.';const retry=document.createElement('button');retry.type='button';retry.className='site-button outline';retry.textContent='Try again';retry.addEventListener('click',calculate,{once:true});target.replaceChildren(status,retry);}
  };
  element.addEventListener('submit',event=>{event.preventDefault();calculate();});
  element.querySelectorAll('select').forEach(select=>select.addEventListener('change',calculate));
  calculate(); // A real example appears without the visitor completing a form.
 }
-// Only explicit campaign tags and a landing path are retained in this browser session.
-try{
- const key='pbc_entry';
- const query=new URLSearchParams(location.search);
- const campaign=(query.get('utm_source')||'').slice(0,80).replace(/[^a-zA-Z0-9._-]/g,'');
- if(!sessionStorage.getItem(key))sessionStorage.setItem(key,JSON.stringify({path:location.pathname.slice(0,180),source:campaign}));
- else if(campaign){const x=JSON.parse(sessionStorage.getItem(key));x.source=campaign;sessionStorage.setItem(key,JSON.stringify(x));}
-}catch{}
 const lead=document.querySelector('#inquiry-form');
 if(lead){
  const fallback=document.querySelector('#lead-unavailable');
@@ -148,16 +140,13 @@ if(lead){
   data.inspirations=window.pbcInspirationList?.payload()||[];
   data.requestId=requestId;
   try{
-   const referral=JSON.parse(sessionStorage.getItem('pbc_entry')||'null');
-   data.utmSource=referral?.source||'';
-   data.entryPath=referral?.path||'';
    const files=photoInput?.files?.length||0;
    if(files)info.textContent='Preparing '+files+' photo'+(files===1?'':'s')+' securely before sending…';
    data.photos=window.pbcPreparePhotos?await window.pbcPreparePhotos():[];
    const result=await fetch('/api/public/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
    const json=await result.json();
-   if(!result.ok){window.pbcAnalytics?.track('form_error');throw Error(json.error||'Request could not be sent.');}
-   window.pbcAnalytics?.track('form_submit');
+   if(!result.ok){throw Error(json.error||'Request could not be sent.');}
+
    info.textContent=json.notificationStatus==='sent'?
     'Thank you — your project request is in! Reference: '+json.reference+'. '+(json.photosReceived?'Photos received: '+json.photosReceived+'. ':'')+'Our team will follow up about the next step.':
     'Your project request was saved (reference '+json.reference+'). The notification email could not be confirmed, so please call (928) 350-0940 if it is time-sensitive.';
