@@ -29,14 +29,16 @@ export const realGalleryAssetNames=Object.freeze([
 ]);
 const img=(slug,alt,cls='')=>'<img src="'+dir+slug+'.webp" alt="'+esc(alt)+'" loading="lazy" decoding="async" class="'+cls+'" width="1200" height="900">';
 const viewLink=(link,path,label)=>'<a href="'+link(path)+'">'+esc(label)+'</a>';
-function compareCard(c){
+const projectCategory={bathroom:'Bathroom remodeling',bedroom:'Room or garage conversion',living:'Other residential remodeling',flex:'Room or garage conversion',conversion:'Room or garage conversion',utility:'Finish carpentry'};
+const estimateButton=(link,project='')=>'<a class="site-button primary" href="'+link('/schedule')+(project?'?project='+encodeURIComponent(project):'')+'">Get a free on-site estimate</a>';
+function compareCard(c,link){
  return '<article class="pbc-real-compare-card" id="project-'+c.id+'"><div class="pbc-real-compare" data-pbc-compare style="--compare:50%">'+
  '<div class="pbc-real-before">'+img(c.slug+'-before',c.before)+'</div>'+
  '<div class="pbc-real-after">'+img(c.slug+'-after',c.after)+'</div>'+
  '<span class="pbc-real-photo-label pbc-before-label">Before</span><span class="pbc-real-photo-label pbc-after-label">After</span>'+
  '<span class="pbc-real-divider" aria-hidden="true"><span>↔</span></span>'+
  '<input class="pbc-real-compare-range" type="range" min="5" max="95" value="50" step="1" aria-label="Slide to compare before and after: '+esc(c.title)+'"></div>'+
- '<div class="pbc-real-compare-copy"><h3>'+esc(c.title)+'</h3><p>'+esc(c.intro)+'</p></div></article>';
+ '<div class="pbc-real-compare-copy"><h3>'+esc(c.title)+'</h3><p>'+esc(c.intro)+'</p>'+estimateButton(link,projectCategory[c.id])+'</div></article>';
 }
 function photoCard(f){
  return '<article class="pbc-real-photo-card pbc-real-photo-'+esc(f.group)+'">'+
@@ -49,7 +51,7 @@ export function andrewReel(link,compact=false){
  '<h2>Watch Andrew at work.</h2>'+
  '<p>It is the measuring, the fit, the little adjustments, and the extra look before a piece goes into place. See how Andrew approaches the job.</p>'+
 
- (compact?'':'<div class="site-actions"><a class="site-button primary" href="'+link('/projects/gallery')+'">Explore the finished projects</a><a class="site-button outline" href="'+link('/schedule')+'">Talk about your project</a></div>')+'</div>'+
+ (compact?'':'<div class="site-actions"><a class="site-button primary" href="'+link('/projects/gallery')+'">Explore the finished projects</a><a class="site-button outline" href="'+link('/schedule')+'">Get a free on-site estimate</a></div>')+'</div>'+
  '<figure class="pbc-reel-player"><video controls playsinline preload="none" poster="'+dir+'andrew-craftsmanship-poster.webp" width="638" height="360" aria-label="Andrew at work, original Prescott\'s Best Construction reel with sound">'+
  '<source src="'+dir+'andrew-craftsmanship-with-sound.mp4" type="video/mp4">Your browser cannot play this video.</video>'+
  '<figcaption>Original Prescott’s Best Construction reel · Sound available · Plays here, without leaving the site</figcaption></figure></section>';
@@ -87,20 +89,20 @@ export function realProjectGalleryPage(link){
  return {title:'Remodeling Projects, Before & After | Prescott’s Best Construction',
  description:'Explore Prescott’s Best Construction bathroom, kitchen, room conversion and outdoor deck projects. Browse before-and-after comparisons and watch Andrew at work.',
  body:'<header class="pbc-real-gallery-hero"><div><span class="kicker">PRESCOTT’S BEST · OUR PROJECTS</span>'+
- '<h1>Beautiful spaces. Thoughtful transformations.</h1>'+
+ '<h1>Remodeling projects: before and after</h1>'+
  '<p>Explore the details, compare the before and after, and discover the care Andrew and the crew bring to each project.</p>'+
- '<div class="site-actions"><a class="site-button primary" href="#before-after">See the before & after</a><a class="site-button outline" href="#andrew-at-work">Watch Andrew work</a></div></div>'+
+ '<div class="site-actions">'+estimateButton(link)+'<a class="site-button outline" href="#before-after">See the before & after</a><a class="site-button outline" href="#andrew-at-work">Watch Andrew work</a></div></div>'+
  '<div class="pbc-real-hero-image">'+img('deck-stone-fireplace','Finished covered deck with stone fireplace and patio furniture')+'</div></header>'+
  '<section class="site-section pbc-real-gallery-section" id="before-after"><div class="section-heading"><span class="kicker">SEE THE DIFFERENCE</span>'+
  '<h2>Drag to see where it started.</h2><p>Move the handle on each image, or use the arrow keys when it is selected.</p></div>'+
- '<div class="pbc-real-compare-grid">'+comparisons.map(compareCard).join('')+'</div></section>'+
+ '<div class="pbc-real-compare-grid">'+comparisons.map(c=>compareCard(c,link)).join('')+'</div></section>'+
  '<section class="site-section pbc-real-gallery-section" id="finished-work"><div class="section-heading"><span class="kicker">THE FINISHED DETAILS</span>'+
- '<h2>The little things are the whole point.</h2><p>Take a closer look at kitchens, decks, outdoor gathering spaces and interior details. Tap a photo to enlarge it.</p></div>'+
- '<div class="pbc-real-photo-grid">'+finished.map(photoCard).join('')+'</div></section>'+
+ '<h2>Finished kitchens, decks and interiors</h2><p>Take a closer look at kitchens, decks, outdoor gathering spaces and interior details. Tap a photo to enlarge it.</p></div>'+
+ '<div class="gallery-topic-actions"><a class="site-button primary" href="'+link('/schedule')+'?project=Kitchen%20remodeling">Get a free kitchen estimate</a><a class="site-button primary" href="'+link('/schedule')+'?project=Deck%20or%20outdoor%20carpentry">Get a free deck estimate</a><a href="'+link('/kitchen-remodeling')+'">Kitchen remodeling</a><a href="'+link('/deck-building-outdoor-carpentry')+'">Decks & outdoor carpentry</a></div><div class="pbc-real-photo-grid">'+finished.map(photoCard).join('')+'</div></section>'+
  andrewReel(link)+
  '<section class="site-section pbc-real-gallery-next"><div><span class="kicker">WHAT WOULD YOU CHANGE AT HOME?</span><h2>Bring us your idea. We’ll bring the experience.</h2>'+
  '<p>Tell Andrew what is working, what is not, and what you want your space to become. The best place to start is a conversation.</p>'+
- '<div class="site-actions"><a class="site-button primary" href="'+link('/schedule')+'">Talk about my project</a>'+
+ '<div class="site-actions"><a class="site-button primary" href="'+link('/schedule')+'">Get a free on-site estimate</a>'+
  '<a class="site-button outline" href="tel:+19283500940">Call (928) 350-0940</a></div></div></section>'+
  '<dialog class="pbc-real-lightbox" data-pbc-lightbox aria-label="Expanded project photograph"><button type="button" class="pbc-real-lightbox-close" data-pbc-close aria-label="Close enlarged photo">× Close</button><img alt="" loading="lazy"></dialog>'
  };

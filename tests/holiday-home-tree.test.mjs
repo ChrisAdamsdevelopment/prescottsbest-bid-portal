@@ -11,7 +11,7 @@ test('homepage keeps seasonal lighting accessible without placing concept art ab
  assert.doesNotMatch(html,/class="holiday-home-feature"/);
  assert.ok(html.indexOf("id=\"services\"")<html.indexOf("ALSO AVAILABLE · SEASONAL"));
  assert.match(html,/holiday-lighting\/design/);
- assert.match(html,/marketing\.css\?v=real-project-media-20261118/);
+ assert.match(html,/marketing\.css\?v=customer-journey-20261212/);
  const css=await readFile(new URL('../public/marketing.css',import.meta.url),'utf8');
  assert.match(css,/\.holiday-home-feature-photo img\{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;/);
  assert.doesNotMatch(css,/\.holiday-home-feature-photo img\{width:100%;aspect-ratio:4\/3;object-fit:cover;/);

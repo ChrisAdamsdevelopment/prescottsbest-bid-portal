@@ -76,10 +76,10 @@ export function holidayPages(link){
    '<div class="holiday-head-copy"><div class="holiday-copy-intro">'+
    '<span class="kicker">HOLIDAY LIGHTING · PRESCOTT &amp; PRESCOTT VALLEY</span>'+
    '<h1 id="holiday-hero-heading">Christmas light installation for a brighter holiday home.</h1>'+
-   '<p class="lede">Beautiful rooflines, warm welcomes and memorable backyards. Explore your look, preview it on your home and plan the installation with us.</p></div>'+
+   '<p class="lede">Christmas light installation for rooflines, entries, trees and patios. Packages start at $899.</p></div>'+
    '<div class="holiday-head-actions"><div class="site-actions">'+
-   '<a class="site-button primary" href="'+link('/holiday-lighting/design')+'">Preview lights on my house</a>'+
-   '<a class="site-button outline" href="'+link('/schedule')+'">Plan my holiday lighting</a></div>'+
+   '<a class="site-button primary" href="'+link('/schedule')+'?project=Holiday%20lighting%20design%20and%20installation">Get a free on-site estimate</a>'+
+   '<a class="site-button outline" href="'+link('/holiday-lighting/design')+'">Preview lights on my house</a></div>'+
    '<p class="micro">Classic Roofline starts at $899 for qualifying single-story homes, up to 60 feet. Final details in your written quote.</p>'+
    '</div></div></section>'+
    '<section class="site-section"><div class="section-heading"><span class="kicker">START WITH A LOOK</span><h2>Choose a style, then make it yours.</h2><p>Four starting points. Everything is adjustable after a site review.</p></div>'+

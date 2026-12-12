@@ -35,8 +35,9 @@ test('homepage, blog and contact path link to storm assistance without automatic
  const blog=marketingPage('/remodeling-preview/blog',options);
  const contact=marketingPage('/remodeling-preview/schedule',options);
  assert.doesNotMatch(home,/class="storm-home-banner"/);
- assert.match(home,/storm-flood-damage-prescott/);
- assert.match(blog,/storm-blog-feature/);
+ assert.match(home,/href="\/remodeling-preview\/blog"/);
+ assert.match(blog,/id="knowledge-resilience"/);
+ assert.match(blog,/storm-flood-damage-prescott/);
  assert.match(contact,/Storm or flood damage reconstruction/);
  const script=await readFile(new URL('../public/storm.js',import.meta.url),'utf8');
  const lead=await readFile(new URL('../public/marketing.js',import.meta.url),'utf8');
