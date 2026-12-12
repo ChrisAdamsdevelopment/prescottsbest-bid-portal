@@ -1,32 +1,15 @@
 // First-party, consent-based website telemetry. No IP addresses, email addresses, form contents,
 // exact geolocation, URL query strings, or full referrer URLs are persisted.
-import {appendFile,mkdir,readFile,readdir,stat,rm} from 'node:fs/promises';
+import {readFile,readdir,rm} from 'node:fs/promises';
 import {join} from 'node:path';
-const types=new Set(['page_view','scroll','engagement','cta_click','form_start','form_submit','form_error','budget_complete','storm_checklist','photo_select','ai_question']);
-const sessionPattern=/^[a-f0-9-]{36}$/i;
 const clean=(value,max=90)=>typeof value==='string'?value.slice(0,max).replace(/[^a-zA-Z0-9._:/-]/g,''):'';
 const label=(value,max=90)=>typeof value==='string'?value.slice(0,max).replace(/[<>\r\n]/g,'').trim():'';
-const pathValue=value=>typeof value==='string'&&value.startsWith('/')&&!value.startsWith('//')?clean(value.split(/[?#]/)[0],160):'/';
 const base=()=>join(process.env.DATA_DIR||join(process.cwd(),'.local-data'),'analytics');
-let pending=Promise.resolve();
 let lastCleanup=0;
 const DAY=86_400_000;
 const dateStamp=at=>new Date(at).toISOString().slice(0,10);
 const safeDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
 const ageDays=(days)=>Math.max(1,Math.min(30,Number(days)||7));
-function normalize(e,serverTime){
- if(!e||typeof e!=='object'||!types.has(e.type)||!sessionPattern.test(e.session||''))return null;
- const output={
-  at:serverTime,type:e.type,session:e.session.toLowerCase(),path:pathValue(e.path),
-  source:clean(e.source,60).toLowerCase(),ref:clean(e.ref,90).toLowerCase(),
-  device:['mobile','tablet','desktop'].includes(e.device)?e.device:'unknown',
-  tz:clean(e.tz,65),locale:clean(e.locale,12),
-  ms:e.type==='engagement'&&Number.isFinite(e.ms)?Math.max(0,Math.min(60_000,Math.round(e.ms))):0,
-  depth:e.type==='scroll'&&[25,50,75,90].includes(e.depth)?e.depth:0,
-  action:['contact','phone','email','external','budget','other'].includes(e.action)?e.action:'other'
- };
- return output;
-}
 async function cleanup(root){
  if(Date.now()-lastCleanup<DAY)return;
  lastCleanup=Date.now();
@@ -38,24 +21,10 @@ async function cleanup(root){
   }
  }catch{}
 }
-export async function recordAnalytics(body){
- if(body?.consent!==true||!Array.isArray(body.events)||body.events.length>15)return {accepted:0};
- const now=Date.now();
- const events=body.events.map(e=>normalize(e,now)).filter(Boolean);
- if(!events.length)return {accepted:0};
- const work=async()=>{
-  const root=base();await mkdir(root,{recursive:true,mode:0o700});
-  const file=join(root,'events-'+dateStamp(now)+'.jsonl');
-  let bytes=0;try{bytes=(await stat(file)).size;}catch(e){if(e.code!=='ENOENT')throw e;}
-  if(bytes>3_000_000)return;
-  await appendFile(file,events.map(e=>JSON.stringify(e)).join('\n')+'\n',{encoding:'utf8',mode:0o600});
-  await cleanup(root);
- };
- const task=pending.then(work,work);pending=task.catch(()=>{});await task;
- return {accepted:events.length};
-}
+// Compatibility export: collection retired, historical reports remain read-only.
+export async function recordAnalytics(){return {accepted:0};}
 async function readEvents(days){
- await pending;
+ await cleanup(base());
  const root=base(),now=Date.now(),cutoff=now-ageDays(days)*DAY;
  const events=[];
  for(let offset=0;offset<=ageDays(days);offset++){
@@ -105,8 +74,8 @@ export async function analyticsSummary({days=7,leads=[]}={}){
  const top=(map,limit)=>[...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,limit).map(([name,count])=>({name,count}));
  return {
   generatedAt:new Date(now).toISOString(),days,
-  scope:'Consent-based first-party browser events; lead counts include customer inquiries but exclude three verified synthetic QA records.',
-  privacy:{exactLocationTracked:false,anonymousEmailTracking:false,anonymousIPStored:false,consentRequired:true},
+  scope:'Historical opt-in browser events only; new browser tracking retired December 12, 2026. Lead counts remain current and exclude three verified synthetic QA records.',
+  privacy:{exactLocationTracked:false,anonymousEmailTracking:false,anonymousIPStored:false,collectionEnabled:false,consentRequired:true},
   totals:{pageViews:viewCount,observedSessions:sessions.size,activeSessions5m:active.size,
    engagedSeconds:Math.round(activeSeconds),avgEngagedSecondsPerView:viewCount?Math.round(activeSeconds/viewCount):0,
    leadRequests:lastLeads.length,testRequestsExcluded:allRecentLeads.length-lastLeads.length,formStarts:byEvent.get('form_start')||0,formSubmits:byEvent.get('form_submit')||0,

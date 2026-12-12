@@ -453,18 +453,6 @@
 .lead-photo-section button[hidden]{display:none!important}
 @media(max-width:560px){.lead-photo-section{padding:15px}.lead-photo-list{grid-template-columns:repeat(2,minmax(0,1fr))}.lead-photo-section input[type=file]::file-selector-button{margin-bottom:7px}}
 
-/* Explicit consent for optional first-party usage analytics. */
-.analytics-consent{position:fixed;z-index:10000;bottom:15px;left:50%;transform:translateX(-50%);width:min(900px,calc(100% - 28px));box-sizing:border-box;background:#f7f8f3;border:2px solid #225039;border-radius:13px;box-shadow:0 12px 40px #142b2680;padding:18px 20px;display:flex;gap:22px;align-items:center;color:#1b382b}
-.analytics-consent>div:first-child{flex:1}
-.analytics-consent strong{font-size:19px}
-.analytics-consent p{font-size:14px;line-height:1.5;margin:6px 0}
-.analytics-consent a{font-size:14px;color:#245b40;text-decoration:underline;font-weight:700}
-.analytics-consent-actions{display:flex;flex-direction:column;gap:8px;min-width:156px}
-.analytics-consent-actions button{min-height:44px;cursor:pointer;border-radius:8px;padding:9px 16px;font:inherit;font-weight:700}
-.analytics-consent-actions button:first-child{background:#193c2b;border:1px solid #193c2b;color:white}
-.analytics-consent-actions button:last-child{background:transparent;border:1px solid #879e8c;color:#193c2b}
-.footer-analytics-settings{display:block;background:transparent;border:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;margin-top:9px}
-@media(max-width:670px){.analytics-consent{bottom:74px;flex-direction:column;align-items:stretch;padding:15px}.analytics-consent-actions{flex-direction:row}.analytics-consent-actions button{flex:1}}
 
 /* November 2026: constrain large editorial and holiday media at every desktop size.
    Preserve natural image proportions; never allow image intrinsic width to size a grid track. */
@@ -546,8 +534,6 @@
 
 /* Keep the independent analytics-choice banner actionable without hiding Scotty on phones. */
 @media(max-width:690px){
- body:has(#pbc-analytics-consent) .scotty-widget{top:95px;bottom:auto}
- body:has(#pbc-analytics-consent) .scotty-panel{top:calc(100% + 8px);bottom:auto;max-height:min(430px,calc(100dvh - 245px))}
 }
 
 /* Optional real homeowner-photo AI editing. The local design always remains functional. */
@@ -612,8 +598,7 @@
  body.scotty-chat-open{overflow:hidden}
  .scotty-widget{right:12px;bottom:78px;top:auto!important}
  .scotty-active .scotty-launch{visibility:hidden}
- .scotty-panel,
- body:has(#pbc-analytics-consent) .scotty-panel{
+ .scotty-panel{
   position:fixed;inset:0;top:0;right:0;bottom:0;left:0;
   width:100vw;height:100dvh;max-height:100dvh;
   border-radius:0;border:0;z-index:100;
@@ -873,12 +858,6 @@
 .holiday-design-heading .lede{font-size:17px;line-height:1.5;max-width:770px}
 .holiday-design-heading .site-actions{margin-top:14px}
 @media(max-width:670px){
- .analytics-consent{bottom:73px;padding:9px 11px;gap:6px;max-height:45dvh;overflow-y:auto}
- .analytics-consent strong{font-size:15px}
- .analytics-consent p{font-size:12px;line-height:1.32;margin:3px 0}
- .analytics-consent a{font-size:12px}
- .analytics-consent-actions{gap:7px;min-width:0}
- .analytics-consent-actions button{min-height:38px;padding:7px;font-size:13px}
  .holiday-design-heading .site-actions{display:grid;grid-template-columns:1fr;gap:8px}
 }
 
@@ -912,15 +891,7 @@
  .holiday-preview .holiday-editor-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
  .holiday-preview .holiday-editor-buttons button{font-size:12px;min-width:0;padding:7px 4px}
  /* Choices remain explicit and understandable without obscuring the page. */
- .analytics-consent{bottom:75px;max-height:min(34dvh,244px);padding:9px 11px;gap:4px}
- .analytics-consent strong{font-size:15px}
- .analytics-consent p{font-size:12px;line-height:1.35}
- .analytics-consent-actions{gap:8px}
- .analytics-consent-actions button{min-height:39px;font-size:13px;padding:7px}
 }
-.analytics-consent-details{margin:3px 0}
-.analytics-consent-details summary{font-size:12px;color:#1d5235;font-weight:750;cursor:pointer;text-decoration:underline}
-.analytics-consent-details p{max-width:75ch;margin:5px 0}
 
 /* Short route links help customers switch the input while staying in the preview workspace. */
 .holiday-preview-quicklinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 14px}
