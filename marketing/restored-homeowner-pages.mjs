@@ -5,7 +5,7 @@ import {conceptMediaFigure} from './remodeling-concept-media.mjs';
 import {instagramProjectMedia} from './instagram-project-proof.mjs';
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const header=(label,title,lead)=>'<header class="site-pagehead new-pagehead"><span class="kicker">'+esc(label)+'</span><h1>'+esc(title)+'</h1><p class="lede">'+esc(lead)+'</p></header>';
-const cta=(link,title,copy)=>'<section class="site-cta"><h2>'+esc(title)+'</h2><p>'+esc(copy)+'</p><div class="site-actions"><a class="site-button primary" href="'+link('/schedule')+'">Talk with Andrew about your project</a><a class="site-button outline" href="tel:+19283500940">Call (928) 350-0940</a></div></section>';
+const cta=(link,title,copy)=>'<section class="site-cta"><h2>'+esc(title)+'</h2><p>'+esc(copy)+'</p><div class="site-actions"><a class="site-button primary" href="'+link('/schedule')+'">Get a free on-site estimate</a><a class="site-button outline" href="tel:+19283500940">Call (928) 350-0940</a></div></section>';
 const section=(heading,copy)=>'<section class="new-info-card"><h3>'+esc(heading)+'</h3><p>'+esc(copy)+'</p></section>';
 const accessibleIntro='A bathroom that works for you should still feel like home. Maybe the tub is hard to step over. Maybe the vanity is too crowded or the lights are hard to reach. We can talk through changes that make everyday life more comfortable without sacrificing the look you love.';
 export function accessibleRemodelingPage(link){

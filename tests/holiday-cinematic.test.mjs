@@ -12,7 +12,7 @@ test('holiday hero blends commercial into text only on holiday landing page',()=
  assert.match(holiday,/class="brand-film" data-brand-film="holiday"/);
  assert.match(holiday,/Christmas light installation for a brighter holiday home./);
  assert.match(holiday,/Preview lights on my house/);
- assert.match(holiday,/Plan my holiday lighting/);
+ assert.match(holiday,/Get a free on-site estimate/);
  assert.match(holiday,/prescotts-best-holiday-lighting-custom-audio-480\.mp4/);
  assert.match(holiday,/prescotts-best-holiday-lighting-custom-audio-720\.mp4/);
  const home=make('/');

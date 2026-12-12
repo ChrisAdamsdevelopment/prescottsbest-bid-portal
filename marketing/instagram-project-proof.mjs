@@ -98,7 +98,7 @@ export function windowCasingCaseStudyPage(link){
       '</article>'+
       '<section class="site-cta"><h2>Bring the same care to your space.</h2>'+
       '<p>Tell us which openings or rooms need attention, and we can discuss measurements, materials and next steps.</p>'+
-      '<div class="site-actions"><a class="site-button primary" href="'+link('/schedule')+'">Talk with Andrew about trim work</a>'+
+      '<div class="site-actions"><a class="site-button primary" href="'+link('/schedule')+'">Get a free on-site estimate</a>'+
       '<a class="site-button outline" href="tel:+19283500940">Call (928) 350-0940</a></div></section>'
   };
 }
