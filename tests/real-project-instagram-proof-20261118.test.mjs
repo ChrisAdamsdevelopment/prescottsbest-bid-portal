@@ -72,8 +72,8 @@ test('Crystal Creek story distinguishes original progress footage and finished-w
  assert.match(article.body,/two concrete support posts/);
  assert.match(article.body,/data-project-gallery="crystalPhotos"/);
  assert.match(article.body,/data-project-video="crystalProgress"/);
- assert.match(article.body,/they do not document the crawlspace structural work/);
- assert.match(article.body,/fixtures and glass still being scheduled at that stage/);
+ assert.match(article.body,/the crawlspace work is described in the project account above/);
+ assert.match(article.body,/before the remaining fixtures and glass were installed/);
  assert.match(article.body,/href="\/remodeling-preview\/accessible-aging-in-place-remodeling"/);
  const html=marketingPage('/remodeling-preview/projects/crystal-creek-accessible-remodel');
  assert.match(html,/\/project-gallery\.js/);
