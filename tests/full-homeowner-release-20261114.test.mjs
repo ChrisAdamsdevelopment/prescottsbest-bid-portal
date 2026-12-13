@@ -32,7 +32,7 @@ test('nine approved generated concepts are optimized, valid and never include th
 test('accessible aging-in-place landing is indexable, linked and displays correct approved concept images',()=>{
  const page=render('/accessible-aging-in-place-remodeling');
  assert.ok(page);
- assert.match(page,/<h1>A home that works better/);
+ assert.match(page,/<h1>Wheelchair-accessible bathroom remodeling/);
  assert.match(page,/grab bars|Grab bars/);
  assert.match(page,/Crystal Creek/);
  assert.match(page,/shower.*cutaway|waterproofing and drain areas/s);

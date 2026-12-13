@@ -1819,3 +1819,5 @@
 @media(max-width:420px){.planning-hub-links{grid-template-columns:1fr}}
 
 .service-card-photo-link{display:block;color:inherit}.header-estimate{display:none}.site-header .header-estimate{background:#203e31;color:#fff;text-decoration:none;font-size:14px;font-weight:750;border-radius:6px;padding:12px;white-space:nowrap}@media(min-width:900px) and (max-width:1450px){.site-header .header-estimate{display:inline-flex;align-items:center;min-height:44px}}
+
+.accessibility-proof .new-hero-picture{max-width:380px;margin:0 auto}.accessibility-proof .new-hero-picture img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}.accessibility-proof .site-button{margin-bottom:12px}.accessibility-topics{padding-block:12px}.accessibility-proof h2{margin-top:12px}
